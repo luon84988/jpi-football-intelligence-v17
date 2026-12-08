@@ -6,6 +6,7 @@ from v18_research_baseline import utc_time,elo,davidson
 from v18_goal_rates import predict
 from v18_ure import features,labels
 from v18_strength import ratings as dynamic_ratings
+from v18_venue_strength import fit,predict_venue
 
 def run(folder):
     folder=Path(folder)
@@ -31,15 +32,17 @@ def run(folder):
             control=davidson(dyn[r.home]["base_elo"],dyn[r.away]["base_elo"])
             q=predict(hist,league,r.home,r.away,r.kickoff)["outcomes"]
             q={k:v/sum(q.values()) for k,v in q.items()}
+            venue=predict_venue(fit(hist,league,r.kickoff),r.home,r.away)["outcomes"]
+            venue={k:v/sum(venue.values()) for k,v in venue.items()}
             f=features(ratings[r.home],ratings[r.away],p,q)
             result.append({"id":r.match_id,"league":league,"date":r.kickoff,"outcome":r.outcome,
-                           "elo":p,"dynamic":dp,"dynamic_control":control,"poisson":q,"fusion":{k:(p[k]+q[k])/2 for k in p},
+                           "elo":p,"venue":venue,"dynamic":dp,"dynamic_control":control,"poisson":q,"fusion":{k:(p[k]+q[k])/2 for k in p},
                            "ure":f,"labels":labels(f,r.outcome)})
     if not result: raise ValueError("no evaluation samples")
     metrics={m:{"log_loss":sum(-math.log(max(r[m][r["outcome"]],1e-15)) for r in result)/len(result),
                 "brier":sum(sum((r[m][k]-int(k==r["outcome"]))**2 for k in ("H","D","A")) for r in result)/len(result),
                 "rps":sum(((r[m]["H"]-int(r["outcome"]=="H"))**2+(r[m]["H"]+r[m]["D"]-int(r["outcome"]!="A"))**2)/2 for r in result)/len(result),
-                "accuracy":sum(max(r[m],key=r[m].get)==r["outcome"] for r in result)/len(result)} for m in ("elo","poisson","fusion","dynamic","dynamic_control")}
+                "accuracy":sum(max(r[m],key=r[m].get)==r["outcome"] for r in result)/len(result)} for m in ("elo","poisson","fusion","dynamic","dynamic_control","venue")}
     eligible=[r for r in result if r["ure"]["favorite"]]
     risk={}
     for feature in ("js_divergence_nats","elo_nonwin","score_nonwin"):
