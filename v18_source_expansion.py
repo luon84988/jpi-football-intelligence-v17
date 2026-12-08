@@ -22,7 +22,7 @@ def run():
             rows=json.loads(raw)
             if not isinstance(rows,list) or not rows:raise ValueError("empty data")
             dates=[m["matchDateTimeUTC"] for m in rows if m.get("matchIsFinished") is True and m.get("matchDateTimeUTC")]
-            (out/"openligadb_"+league+".json").write_bytes(raw)
+            (out/("openligadb_"+league+".json")).write_bytes(raw)
             reports.append({"source":"OpenLigaDB","league":league,"url":url,"records":len(rows),"finished":len(dates),"latest_finished":max(dates,default=None),"sha256":hashlib.sha256(raw).hexdigest(),"status":"QUARANTINED","license":"ODbL_REVIEW_REQUIRED"})
         except Exception as e:reports.append({"source":"OpenLigaDB","league":league,"status":"FAILED","error":str(e)[:200]})
     (out/"report.json").write_text(json.dumps({"collected_at":datetime.now(timezone.utc).isoformat(),"sources":reports,"formal_eligible":False},indent=2))
