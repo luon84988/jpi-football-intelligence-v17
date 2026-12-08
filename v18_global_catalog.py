@@ -1,5 +1,5 @@
 """Discover available league datasets, not guessed filenames; archive coverage and raw hashes."""
-import json, re, hashlib
+import json, re, hashlib, subprocess, tempfile
 from urllib.request import urlopen,Request
 from pathlib import Path
 from datetime import datetime,timezone
@@ -12,9 +12,11 @@ def get(url):
         return b
 def run():
     out=Path("v18_global");out.mkdir(exist_ok=True)
-    sha=json.loads(get(ROOT+"/commits/master"))["sha"]
-    entries=json.loads(get(ROOT+"/git/trees/"+sha+"?recursive=1"))
-    if entries.get("truncated"): raise ValueError("incomplete tree")
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["git","clone","--depth","1","--filter=blob:none","--no-checkout","https://github.com/openfootball/football.json.git",tmp],check=True,timeout=120)
+        sha=subprocess.check_output(["git","-C",tmp,"rev-parse","HEAD"],text=True).strip()
+        names=subprocess.check_output(["git","-C",tmp,"ls-tree","-r","--name-only","HEAD"],text=True).splitlines()
+    entries={"tree":[{"type":"blob","path":name} for name in names]}
     paths=[x["path"] for x in entries["tree"] if x["type"]=="blob" and re.fullmatch(r"(202[2-6](?:-2[3-7])?)/[a-z]{2,3}\.[1-4]\.json",x["path"])]
     (out/"discovery.json").write_text(json.dumps({"source_commit":sha,"tree_count":len(entries["tree"]),"selected":paths,"examples":[x["path"] for x in entries["tree"][:100]]},indent=2))
     if not paths: raise ValueError("empty catalog")
