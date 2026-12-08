@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1",
+  "publisher": "FIFA",
+  "source_url": "https://inside.fifa.com/associations",
+  "source_status": "OFFICIAL_DIRECTORY_REFERENCE_PENDING_RAW_SNAPSHOT_AND_LICENSE_REVIEW",
+  "records": [
+    {
+      "code": "AFC",
+      "name": "Asian Football Confederation"
+    },
+    {
+      "code": "CAF",
+      "name": "Confédération Africaine de Football"
+    },
+    {
+      "code": "Concacaf",
+      "name": "Confederation of North, Central America and Caribbean Association Football"
+    },
+    {
+      "code": "CONMEBOL",
+      "name": "South American Football Confederation"
+    },
+    {
+      "code": "OFC",
+      "name": "Oceania Football Confederation"
+    },
+    {
+      "code": "UEFA",
+      "name": "Union of European Football Associations"
+    }
+  ],
+  "certified_count": 0
+}
