@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "entity_candidate": "Boca Juniors",
+  "official_entity_id_candidate": "AR-CUIT-30-52541883-5",
+  "records": [
+    {
+      "snapshot_id": "BOCA-STATUTE-20261208",
+      "source_id": "BOCA_OFFICIAL_STATUTE",
+      "source_url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "source_record_id": "Article 1 and Article 2; official club statute",
+      "captured_at_utc": "2026-12-08T11:40:00Z",
+      "capture_method": "Web-extracted text excerpt; not a byte-for-byte HTML archive",
+      "excerpt": "Article 1: Club Atlético Boca Juniors, founded 3 April 1905 in Buenos Aires, is a civil association with legal personality. Article 2: the club is an associated member of the Asociación del Fútbol Argentino.",
+      "snapshot_sha256": "7b94b466a588036d8c64db0125116225cc8c167cd1a5e31f90fea867f6f52393",
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "snapshot_id": "BOCA-AFA-AFFILIATED-2025",
+      "source_id": "AFA_OFFICIAL_AFFILIATED_CLUBS",
+      "source_url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
+      "source_record_id": "Clubes afiliados 2025; Club Atlético Boca Juniors entry",
+      "captured_at_utc": "2026-12-08T11:40:00Z",
+      "capture_method": "Web-extracted text excerpt; official AFA website; not a byte-for-byte HTML archive",
+      "excerpt": "AFA official affiliated clubs listing names CLUB ATLÉTICO BOCA JUNIORS, states founded 3 April 1905, gives its secretariat and stadium address as Brandsen 805, C.A.B.A., and lists its official website bocajuniors.com.ar.",
+      "snapshot_sha256": "5a8ab896c8ee8e20e92fe39c242b1ee2399786e2652bd51f94e447d283e642e0",
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "snapshot_id": "BOCA-BOLETIN-OFICIAL-2023",
+      "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
+      "source_url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/#page=30",
+      "source_record_id": "Boletín Oficial Nº 35.322, 15 December 2023, page 30",
+      "captured_at_utc": "2026-12-08T11:40:00Z",
+      "capture_method": "Web-indexed official gazette excerpt; original PDF snapshot still to be captured",
+      "excerpt": "The Argentine Official Gazette identifies CLUB ATLETICO BOCA JUNIORS ASOCIACION CIVIL and CUIT Nº 30-52541883-5.",
+      "snapshot_sha256": "87276b54fb7794e84d7c3bf27f29a5a241b9b4490f860ef61712e20c84fd1fb3",
+      "rights_status": "PENDING_REVIEW"
+    }
+  ],
+  "limitations": [
+    "These are normalized web-extracted evidence excerpts, not byte-for-byte source archives.",
+    "Original PDF and HTML response bodies must still be captured for archival-grade evidence.",
+    "Reuse rights have not been approved.",
+    "Independent second reviewer has not signed off.",
+    "No formal certification is granted."
+  ]
+}
