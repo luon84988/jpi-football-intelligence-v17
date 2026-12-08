@@ -54,10 +54,16 @@
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
-      "raw_response_sha256": null,
+      "notes": "Raw response bytes captured and independently SHA-256 verified in Actions artifact. Rights review and second reviewer still pending.",
+      "raw_response_sha256": "3bea2991db879713e9dfdfe32d743e033e7d0dc60cc2434d0aaae736a840b247",
       "captured_on": "2026-12-08",
-      "capture_method": "Web-extracted source text; exact normalized excerpt preserved below; original HTTP response bytes not captured"
+      "capture_method": "Web-extracted source text; exact normalized excerpt preserved below; original HTTP response bytes not captured",
+      "raw_response_bytes": 157058,
+      "raw_content_type": "text/html; charset=utf-8",
+      "raw_capture_url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "raw_capture_run_id": 48054473295,
+      "raw_capture_artifact_id": 16164122929,
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
     },
     {
       "evidence_record_id": "BOCA-BOCA-AFA-AFFILIATED-2025",
@@ -74,10 +80,16 @@
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
-      "raw_response_sha256": null,
+      "notes": "Raw response bytes captured and independently SHA-256 verified in Actions artifact. Rights review and second reviewer still pending.",
+      "raw_response_sha256": "0369f02533d36412cdbdca2ec727d533d0fefdc947f49312fb91d05189c64bae",
       "captured_on": "2026-12-08",
-      "capture_method": "Search-indexed extraction from AFA official page; exact normalized excerpt preserved below; original HTTP response bytes not captured"
+      "capture_method": "Search-indexed extraction from AFA official page; exact normalized excerpt preserved below; original HTTP response bytes not captured",
+      "raw_response_bytes": 203655,
+      "raw_content_type": "text/html; charset=UTF-8",
+      "raw_capture_url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
+      "raw_capture_run_id": 48054473295,
+      "raw_capture_artifact_id": 16164122929,
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
     },
     {
       "evidence_record_id": "BOCA-BOCA-BOLETIN-OFICIAL-2023",
@@ -94,10 +106,16 @@
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
-      "raw_response_sha256": null,
+      "notes": "Raw response bytes captured and independently SHA-256 verified in Actions artifact. Rights review and second reviewer still pending.",
+      "raw_response_sha256": "6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932",
       "captured_on": "2026-12-08",
-      "capture_method": "Search-indexed extraction from official gazette; exact normalized excerpt preserved below; original PDF bytes not captured"
+      "capture_method": "Search-indexed extraction from official gazette; exact normalized excerpt preserved below; original PDF bytes not captured",
+      "raw_response_bytes": 1355086,
+      "raw_content_type": "application/pdf",
+      "raw_capture_url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
+      "raw_capture_run_id": 48054473295,
+      "raw_capture_artifact_id": 16164122929,
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
     }
   ]
 }
