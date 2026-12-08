@@ -25,7 +25,7 @@ def run(folder=Path("v18_global")):
                 g1,g2=ft if status=="RESULT_REPORTED" else (None,None)
                 db.execute("INSERT OR IGNORE INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",(manifest["source_commit"],ds["path"],i,filename.removesuffix(".json"),season,day.isoformat(),m.get("time"),h,a,g1,g2,status,ds["sha256"]))
                 counts[status]=counts.get(status,0)+1
-        total=db.execute("SELECT count(*) FROM observations WHERE source_commit=?",(manifest["source_commit"],)).fetchone()[0]
+        total=db.execute("SELECT count(*) FROM observations WHERE source_commit=? AND substr(competition,-2) IN ('.1','.2')",(manifest["source_commit"],)).fetchone()[0]
         if total!=sum(v for k,v in counts.items() if k!="INVALID"):raise ValueError("count mismatch")
         if db.execute("PRAGMA integrity_check").fetchone()[0]!="ok":raise ValueError("database integrity")
     (folder/"database_report.json").write_text(json.dumps({"counts":counts,"rows":total,"source_commit":manifest["source_commit"],"formal_eligible":False,"identity_verified":False},indent=2))
