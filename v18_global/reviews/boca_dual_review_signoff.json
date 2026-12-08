@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "entity": "Club Atlético Boca Juniors Asociación Civil",
+  "canonical_gfid": null,
+  "review_status": "AWAITING_TWO_INDEPENDENT_REVIEWERS",
+  "required_reviewers": 2,
+  "reviewer_attestations": [
+    {
+      "reviewer_id": null,
+      "role": "PRIMARY_EVIDENCE_REVIEWER",
+      "decision": "PENDING",
+      "signed_at_utc": null,
+      "signature_reference": null,
+      "reviewed_evidence_record_ids": []
+    },
+    {
+      "reviewer_id": null,
+      "role": "INDEPENDENT_SECOND_REVIEWER",
+      "decision": "PENDING",
+      "signed_at_utc": null,
+      "signature_reference": null,
+      "reviewed_evidence_record_ids": []
+    }
+  ],
+  "conflict_declaration": null,
+  "review_scope": "Verify official identity, legal entity number, name, jurisdiction, source independence, raw hashes, and rights review. Reviewer IDs must identify two real, distinct human reviewers; signatures must be recorded through an approved auditable process.",
+  "certification_effect": "No GFID may be issued until both reviewers approve, all applicable source rights decisions are approved, and certification tests pass."
+}
