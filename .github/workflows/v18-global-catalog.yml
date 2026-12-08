@@ -2,7 +2,7 @@ name: V18 global league catalog
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['v18_global_catalog.py', 'v18_gfid_ingest.py', 'v18_gfid_quality.py', 'v18_gfid_identity.py', '.github/workflows/v18-global-catalog.yml']
+    paths: ['v18_global_catalog.py', 'v18_gfid_ingest.py', 'v18_gfid_quality.py', 'v18_gfid_identity.py', 'v18_gfid_observation_audit.py', '.github/workflows/v18-global-catalog.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
       - run: python v18_gfid_ingest.py
       - run: python v18_gfid_quality.py
       - run: python v18_gfid_identity.py
+      - run: python v18_gfid_observation_audit.py v18_global/gfid.sqlite --output v18_global/gfid_observation_audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
