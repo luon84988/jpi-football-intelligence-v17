@@ -27,4 +27,5 @@ class CertificationKpiTests(unittest.TestCase):
    (p/"official_entity_evidence.json").write_text(json.dumps({"records":rows}))
    calculate(p);report=json.loads((p/"certification_kpi.json").read_text())
    self.assertEqual(report["formal_certified_teams"],1)
-\nif __name__=="__main__":unittest.main()
+
+if __name__=="__main__":unittest.main()
