@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "capture_run_id": 48054473295,
+  "artifact_id": 16164122929,
+  "artifact_name": "gfid-boca-raw-evidence-48054473295",
+  "artifact_url": "https://github.com/luon84988/jpi-football-intelligence-v17/actions/runs/48054473295/artifacts/16164122929",
+  "artifact_sha256": "2479e9badf6b71a819da8e42f2e0e241e932d8ffdb76420770e7dcf96fd0f496",
+  "artifact_retention_days": 30,
+  "raw_source_capture_results": [
+    {
+      "source_id": "BOCA_OFFICIAL_STATUTE",
+      "source_url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 157058,
+      "raw_response_sha256": "3bea2991db879713e9dfdfe32d743e033e7d0dc60cc2434d0aaae736a840b247",
+      "capture_status": "CAPTURED",
+      "verification": "ZIP entry SHA-256 independently recomputed and matched manifest; HTML title identifies Estatuto | Club Atlético Boca Juniors; article 1 text present."
+    },
+    {
+      "source_id": "AFA_AFFILIATED_CLUBS",
+      "source_url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 203655,
+      "raw_response_sha256": "0369f02533d36412cdbdca2ec727d533d0fefdc947f49312fb91d05189c64bae",
+      "capture_status": "CAPTURED",
+      "verification": "ZIP entry SHA-256 independently recomputed and matched manifest; HTML title identifies Clubes afiliados and body includes Boca Juniors and founding date."
+    },
+    {
+      "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
+      "source_url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1355086,
+      "raw_response_sha256": "6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932",
+      "capture_status": "CAPTURED",
+      "verification": "ZIP entry SHA-256 independently recomputed and matched manifest; PDF parser found Club Atlético Boca Juniors Asociación Civil and CUIT 30-52541883-5 on printed page 30."
+    }
+  ],
+  "limitations": [
+    "Raw source bytes are retained in the GitHub Actions artifact for 30 days, not committed into the Git repository.",
+    "The artifact archive digest differs from each individual source-file digest; both are recorded separately.",
+    "Capture does not imply reuse permission. Legal review remains pending.",
+    "AFA and club page content may be copyrighted; only minimal factual identity assertions are eligible for further review.",
+    "No second reviewer attestation has been recorded; no GFID certification granted."
+  ]
+}
