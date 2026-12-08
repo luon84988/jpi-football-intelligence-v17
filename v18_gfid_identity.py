@@ -11,8 +11,9 @@ def run(folder=Path("v18_global")):
         db.execute("CREATE TABLE IF NOT EXISTS fixture_candidates (candidate_id TEXT, source_commit TEXT, dataset TEXT, row_index INTEGER, PRIMARY KEY(source_commit,dataset,row_index), FOREIGN KEY(source_commit,dataset,row_index) REFERENCES observations(source_commit,dataset,row_index))")
         db.execute("PRAGMA foreign_keys=ON")
         rows=db.execute("SELECT dataset,row_index,competition,season,match_date,home_raw,away_raw FROM observations WHERE source_commit=? AND substr(competition,-2) IN ('.1','.2')",(commit,)).fetchall()
-        for dataset,i,competition,season,h,a in rows:
-            key=hashlib.sha256(json.dumps(["openfootball",competition,season,h,a],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+        db.execute("DELETE FROM fixture_candidates WHERE source_commit=?",(commit,))
+        for dataset,i,competition,season,match_date,h,a in rows:
+            key=fixture_key(competition,season,match_date,h,a)
             db.execute("INSERT OR IGNORE INTO fixture_candidates VALUES (?,?,?,?)",(key,commit,dataset,i))
         db.execute("CREATE TABLE IF NOT EXISTS team_candidates (team_id TEXT PRIMARY KEY, country_code TEXT, raw_name TEXT, UNIQUE(country_code,raw_name))")
         for _,_,competition,_,_,h,a in rows:
