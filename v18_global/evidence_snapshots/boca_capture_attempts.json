@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "entity": "Boca Juniors",
+  "attempts": [
+    {
+      "source_id": "BOCA_OFFICIAL_STATUTE",
+      "url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "method": "Direct HTTP byte download via available runtime",
+      "result": "FAILED_TOOL_NETWORK_ACCESS",
+      "raw_response_saved": false,
+      "raw_sha256": null,
+      "available_alternative": "Official page content retrieved through indexed web reader; lines 101-111 contain Articles 1-2."
+    },
+    {
+      "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
+      "url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
+      "method": "Direct PDF byte download via available runtime",
+      "result": "FAILED_TOOL_NETWORK_ACCESS",
+      "raw_response_saved": false,
+      "raw_sha256": null,
+      "available_alternative": "Official PDF parsed through indexed web reader; original document metadata and legal authenticity notice visible."
+    },
+    {
+      "source_id": "AFA_AFFILIATED_CLUBS",
+      "url": "https://www.afa.com.ar/4748/pages/clubes-afiliados",
+      "method": "Official directory lookup",
+      "result": "PUBLIC_RECORD_FOUND",
+      "raw_response_saved": false,
+      "raw_sha256": null,
+      "available_alternative": "Official AFA search-indexed page identifies CLUB ATLÉTICO BOCA JUNIORS and founding date."
+    }
+  ],
+  "hash_policy": "Never substitute excerpt_sha256 for raw_response_sha256. Raw hash remains null until original response bytes are lawfully captured.",
+  "certification_blocker": "Raw source bytes are not archived; license review and independent reviewer sign-off remain pending."
+}
