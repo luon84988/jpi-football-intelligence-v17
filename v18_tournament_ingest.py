@@ -19,7 +19,8 @@ def run(folder=Path("v18_source_expansion")):
                 h,a=m.get("team1"),m.get("team2");score=m.get("score");ft=None
                 try:day=date.fromisoformat(m["date"])
                 except (KeyError,TypeError,ValueError):day=None
-                if not day or not all(isinstance(x,str) and x.strip() for x in (h,a)) or h==a:status="INVALID_IDENTITY"
+                if day and day<date(2020,1,1):status="OUT_OF_SCOPE_DATE"
+                elif not day or not all(isinstance(x,str) and x.strip() for x in (h,a)) or h==a:status="INVALID_IDENTITY"
                 elif any(re.fullmatch(r"[A-Z][0-9]+|[0-9]+[A-Z]|(?:W|L)\d+|TBD",x,re.I) for x in (h,a)):status="PLACEHOLDER"
                 elif day>asof:status="FUTURE_IDENTITY_UNVERIFIED" if not score else "FUTURE_SCORE_CONFLICT"
                 elif isinstance(score,dict) and pair(score.get("ft")):status="EXPLICIT_FT_REPORTED";ft=score["ft"]
