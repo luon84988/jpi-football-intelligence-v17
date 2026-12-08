@@ -11,9 +11,16 @@ def run(folder=Path("v18_global")):
         for dataset,i,competition,season,h,a in rows:
             key=hashlib.sha256(json.dumps(["openfootball",competition,season,h,a],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
             db.execute("INSERT OR IGNORE INTO fixture_candidates VALUES (?,?,?,?)",(key,commit,dataset,i))
+        db.execute("CREATE TABLE IF NOT EXISTS team_candidates (team_id TEXT PRIMARY KEY, country_code TEXT, raw_name TEXT, UNIQUE(country_code,raw_name))")
+        for _,_,competition,_,h,a in rows:
+            country=competition.split(".")[0]
+            for name in (h,a):
+                tid=hashlib.sha256(json.dumps(["openfootball",country,name],ensure_ascii=False).encode()).hexdigest()
+                db.execute("INSERT OR IGNORE INTO team_candidates VALUES (?,?,?)",(tid,country,name))
+        current_teams=len({(competition.split(".")[0],name) for _,_,competition,_,h,a in rows for name in (h,a)})
         groups=db.execute("SELECT candidate_id,count(*) FROM fixture_candidates WHERE source_commit=? GROUP BY candidate_id",(commit,)).fetchall()
         if sum(n for _,n in groups)!=len(rows):raise ValueError("identity coverage mismatch")
-        report={"source_commit":commit,"observations":len(rows),"unique_candidate_groups":len(groups),"ambiguous_groups":sum(n>1 for _,n in groups),"canonical_identity_verified":False,"formal_eligible":False}
+        report={"source_commit":commit,"observations":len(rows),"current_team_candidates":current_teams,"unique_candidate_groups":len(groups),"ambiguous_groups":sum(n>1 for _,n in groups),"canonical_identity_verified":False,"formal_eligible":False}
         if db.execute("PRAGMA foreign_key_check").fetchone():raise ValueError("foreign key violation")
     (folder/"identity_report.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
