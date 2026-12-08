@@ -1,0 +1,22 @@
+name: V18 source diagnostics
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_source_probe.py', '.github/workflows/v18-source-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python v18_source_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v18-source-diagnostics
+          path: v18_data_diagnostics/report.json
