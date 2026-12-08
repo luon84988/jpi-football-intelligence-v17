@@ -9,7 +9,17 @@ def parse(raw,league,source_url):
     rows=[]
     missing=0
     for m in data["matches"]:
-        ft=m.get("score",{}).get("ft")
+        score=m.get("score")
+        if score is None:
+            ft=None
+        elif isinstance(score,dict):
+            ft=score.get("ft")
+        elif isinstance(score,list):
+            # Ambiguous legacy score format: do not infer full-time semantics.
+            missing+=1
+            continue
+        else:
+            raise ValueError("unsupported score schema")
         if ft is None:
             missing+=1
             continue
