@@ -1,8 +1,13 @@
 import json,sqlite3,tempfile,unittest
 from pathlib import Path
-from v18_gfid_team_registry import run
+from v18_gfid_team_registry import run,country_code_from_competition
+
 class TeamRegistryScopeTests(unittest.TestCase):
- def test_three_letter_country_code_is_preserved(self):\n  self.assertEqual(__import__("v18_gfid_team_registry").country_code_from_competition("sco.1"),"sco")\n def test_ignores_stale_candidates_and_uses_current_revision(self):
+ def test_three_letter_country_code_is_preserved(self):
+  self.assertEqual(country_code_from_competition("sco.1"),"sco")
+ def test_two_letter_country_code_is_preserved(self):
+  self.assertEqual(country_code_from_competition("en.1"),"en")
+ def test_ignores_stale_candidates_and_uses_current_revision(self):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td);commit="rev-current"
    (p/"manifest.json").write_text(json.dumps({"source_commit":commit}))
