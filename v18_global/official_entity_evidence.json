@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "purpose": "Evidence intake contract for official football entity records. Empty registry is intentional until official evidence is captured.",
+  "purpose": "Evidence intake registry. Boca records remain pending and are not eligible for formal certification.",
   "entity_types": [
     "confederation",
     "member_association",
@@ -49,12 +49,15 @@
       "jurisdiction": "Argentina / Ciudad Autónoma de Buenos Aires",
       "source_url": "https://www.bocajuniors.com.ar/club/estatuto",
       "captured_at_utc": "2026-12-08T11:40:00Z",
-      "snapshot_sha256": "7b94b466a588036d8c64db0125116225cc8c167cd1a5e31f90fea867f6f52393",
+      "snapshot_sha256": "d8c3ce07710acab0ceef3fcef42b2e113f1cc688633ab03b7e6af78ddfb90bed",
       "license_status": "PENDING",
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Identity evidence candidate only. No certification until raw snapshot archival, reuse-rights review, and two independent reviewer sign-offs."
+      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
+      "raw_response_sha256": null,
+      "captured_on": "2026-12-08",
+      "capture_method": "Web-extracted source text; exact normalized excerpt preserved below; original HTTP response bytes not captured"
     },
     {
       "evidence_record_id": "BOCA-BOCA-AFA-AFFILIATED-2025",
@@ -66,12 +69,15 @@
       "jurisdiction": "Argentina / Ciudad Autónoma de Buenos Aires",
       "source_url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
       "captured_at_utc": "2026-12-08T11:40:00Z",
-      "snapshot_sha256": "5a8ab896c8ee8e20e92fe39c242b1ee2399786e2652bd51f94e447d283e642e0",
+      "snapshot_sha256": "60adec6a4dbbd3ee49135b219635905d95b4f7245e6d1bc7d28958affc7fd5e8",
       "license_status": "PENDING",
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Identity evidence candidate only. No certification until raw snapshot archival, reuse-rights review, and two independent reviewer sign-offs."
+      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
+      "raw_response_sha256": null,
+      "captured_on": "2026-12-08",
+      "capture_method": "Search-indexed extraction from AFA official page; exact normalized excerpt preserved below; original HTTP response bytes not captured"
     },
     {
       "evidence_record_id": "BOCA-BOCA-BOLETIN-OFICIAL-2023",
@@ -83,12 +89,15 @@
       "jurisdiction": "Argentina / Ciudad Autónoma de Buenos Aires",
       "source_url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/#page=30",
       "captured_at_utc": "2026-12-08T11:40:00Z",
-      "snapshot_sha256": "87276b54fb7794e84d7c3bf27f29a5a241b9b4490f860ef61712e20c84fd1fb3",
+      "snapshot_sha256": "2266c9de8d89990c4c89b3711829e1fa6191856bed858daf5276fcb6e662ca77",
       "license_status": "PENDING",
       "review_status": "PENDING_REVIEW",
       "reviewer_id": null,
       "independent_reviewer_id": null,
-      "notes": "Identity evidence candidate only. No certification until raw snapshot archival, reuse-rights review, and two independent reviewer sign-offs."
+      "notes": "Excerpt hash only, not raw source-byte hash. Await original response archival, rights review and independent reviewer sign-off.",
+      "raw_response_sha256": null,
+      "captured_on": "2026-12-08",
+      "capture_method": "Search-indexed extraction from official gazette; exact normalized excerpt preserved below; original PDF bytes not captured"
     }
   ]
 }
