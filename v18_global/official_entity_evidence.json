@@ -63,7 +63,9 @@
       "raw_capture_url": "https://www.bocajuniors.com.ar/club/estatuto",
       "raw_capture_run_id": 48054473295,
       "raw_capture_artifact_id": 16164122929,
-      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z",
+      "identifier_directly_published": false,
+      "evidence_claim_scope": "CLUB_STATUTE_NAME_AND_LEGAL_FORM_CORROBORATION"
     },
     {
       "evidence_record_id": "BOCA-BOCA-AFA-AFFILIATED-2025",
@@ -89,7 +91,9 @@
       "raw_capture_url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
       "raw_capture_run_id": 48054473295,
       "raw_capture_artifact_id": 16164122929,
-      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z",
+      "identifier_directly_published": false,
+      "evidence_claim_scope": "INDEPENDENT_CLUB_NAME_AND_AFFILIATION_CORROBORATION"
     },
     {
       "evidence_record_id": "BOCA-BOCA-BOLETIN-OFICIAL-2023",
@@ -115,7 +119,9 @@
       "raw_capture_url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
       "raw_capture_run_id": 48054473295,
       "raw_capture_artifact_id": 16164122929,
-      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z"
+      "raw_capture_artifact_expires_at": "2027-01-07T11:55:50Z",
+      "identifier_directly_published": true,
+      "evidence_claim_scope": "DIRECT_LEGAL_NAME_AND_CUIT_ASSERTION"
     }
   ]
 }
