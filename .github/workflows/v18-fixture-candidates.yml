@@ -2,7 +2,7 @@ name: V18 fixture candidates
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['v18_fixture_candidates.py', '.github/workflows/v18-fixture-candidates.yml']
+    paths: ['v18_fixture_candidates.py', 'v18_data_gateway.py', '.github/workflows/v18-fixture-candidates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,8 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python v18_fixture_candidates.py
+      - run: python v18_data_gateway.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: v18-fixture-candidates
-          path: v18_fixture_candidates/report.json
+          path: v18_fixture_candidates/
