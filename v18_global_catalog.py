@@ -17,7 +17,7 @@ def run():
         sha=subprocess.check_output(["git","-C",tmp,"rev-parse","HEAD"],text=True).strip()
         names=subprocess.check_output(["git","-C",tmp,"ls-tree","-r","--name-only","HEAD"],text=True).splitlines()
     entries={"tree":[{"type":"blob","path":name} for name in names]}
-    paths=[x["path"] for x in entries["tree"] if x["type"]=="blob" and re.fullmatch(r"(202[2-6](?:-2[3-7])?)/[a-z]{2,3}\.[12]\.json",x["path"])]
+    paths=[x["path"] for x in entries["tree"] if x["type"]=="blob" and re.fullmatch(r"(202[0-9](?:-2[0-9])?)/[a-z]{2,3}\.[12]\.json",x["path"])]
     (out/"discovery.json").write_text(json.dumps({"source_commit":sha,"tree_count":len(entries["tree"]),"selected":paths,"examples":[x["path"] for x in entries["tree"][:100]]},indent=2))
     if not paths: raise ValueError("empty catalog")
     def collect(path):
