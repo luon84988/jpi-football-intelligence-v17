@@ -50,6 +50,7 @@ def freeze(rows):
     return sha256(raw).hexdigest(), raw
 
 def history_asof(rows, cutoff):
+    rows = list(rows)
     freeze(rows)
     t = utc_time(cutoff)
     return sorted((r for r in rows if utc_time(r.available_at) < t),key=lambda r:(utc_time(r.available_at),utc_time(r.kickoff),r.match_id))
