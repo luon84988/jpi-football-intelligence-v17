@@ -9,8 +9,9 @@ from v18_ure import features,labels
 def run(folder):
     folder=Path(folder)
     rows=[]
-    for file in sorted(folder.glob("20??-??-?-*.json")):
+    for file in sorted(folder.glob("20??-??-??-*.json")):
         league=file.name.split("-")[2]
+        if league not in ("en","es","de","it","fr"): raise ValueError("unknown league file")
         r,_=parse(file.read_bytes(),league,file.name)
         rows.extend(r)
     if not rows: raise ValueError("no archived input")
