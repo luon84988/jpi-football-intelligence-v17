@@ -1,0 +1,17 @@
+name: V18 Research Tests
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_*.py', 'test_v18_research.py', '.github/workflows/v18-research-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_v18_research
