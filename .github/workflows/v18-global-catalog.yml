@@ -1,4 +1,5 @@
 name: V18 global league catalog
+# CI guard: all identity and official-reference regression tests must pass before artifacts are treated as eligible.
 on:
   push:
     branches: [research/v18-foundation]
