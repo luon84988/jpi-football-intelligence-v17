@@ -2,7 +2,7 @@ name: V18 Historical Research
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['.github/workflows/v18-historical.yml', 'v18_openfootball.py', 'v18_historical_run.py', 'v18_walk_forward.py']
+    paths: ['.github/workflows/v18-historical.yml', 'v18_openfootball.py', 'v18_historical_run.py', 'v18_walk_forward.py', 'v18_fusion_experiment.py', 'v18_ure.py']
   workflow_dispatch:
 permissions:
   contents: read
