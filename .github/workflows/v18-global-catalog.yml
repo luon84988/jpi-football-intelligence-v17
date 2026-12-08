@@ -2,7 +2,7 @@ name: V18 global league catalog
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['v18_global_catalog.py', '.github/workflows/v18-global-catalog.yml']
+    paths: ['v18_global_catalog.py', 'v18_gfid_ingest.py', '.github/workflows/v18-global-catalog.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python v18_global_catalog.py
+      - run: python v18_gfid_ingest.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
