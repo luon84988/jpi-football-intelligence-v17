@@ -1,7 +1,7 @@
 """Build current-revision, scope-aligned team candidates; never certify identities."""
 import json,sqlite3,hashlib
 from pathlib import Path
-def run(folder=Path("v18_global")):
+def country_code_from_competition(competition):\n    return competition.split(".",1)[0]\n\ndef run(folder=Path("v18_global")):
     manifest=json.loads((folder/"manifest.json").read_text());commit=manifest["source_commit"]
     profiles=json.loads((folder/"team_profiles.json").read_text()).get("profiles",[])
     profile_map={(p["country"],p["raw_name"]):p for p in profiles}
