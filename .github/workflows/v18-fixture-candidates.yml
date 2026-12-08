@@ -1,0 +1,20 @@
+name: V18 fixture candidates
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_fixture_candidates.py', '.github/workflows/v18-fixture-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v18_fixture_candidates.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v18-fixture-candidates
+          path: v18_fixture_candidates/report.json
