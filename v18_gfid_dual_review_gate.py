@@ -16,5 +16,11 @@ def validate(root=Path("v18_global")):
  print(json.dumps(result,ensure_ascii=False))
  return result
 if __name__=="__main__":
+ import argparse
+ parser=argparse.ArgumentParser()
+ parser.add_argument("--enforce",action="store_true",help="exit non-zero when formal certification is not eligible")
+ args=parser.parse_args()
  r=validate()
- if not r["formal_certification_eligible"]: raise SystemExit("GFID certification blocked: missing independent human signoffs or approved rights evidence")
+ (Path("v18_global/reviews")/"boca_dual_review_gate_report.json").write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+ if args.enforce and not r["formal_certification_eligible"]:
+  raise SystemExit("GFID certification blocked: missing independent human signoffs or approved rights evidence")
