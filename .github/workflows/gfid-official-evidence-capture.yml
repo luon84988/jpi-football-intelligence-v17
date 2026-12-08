@@ -1,0 +1,50 @@
+name: GFID official evidence capture
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [research/v18-foundation]
+    paths:
+      - "v18_gfid_capture_official_sources.py"
+      - ".github/workflows/gfid-official-evidence-capture.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gfid-official-evidence-capture
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture allowlisted public official source bytes
+        run: python v18_gfid_capture_official_sources.py
+      - name: Validate manifest and hashes
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path("v18_global/raw_capture/capture_manifest.json")
+          d=json.loads(p.read_text())
+          assert len(d["results"]) == 3
+          for r in d["results"]:
+              if r["status"] == "CAPTURED":
+                  f=Path(r["stored_file"])
+                  assert f.is_file()
+                  assert hashlib.sha256(f.read_bytes()).hexdigest() == r["raw_sha256"]
+          print(json.dumps(d,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload restricted evidence capture artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gfid-boca-raw-evidence-${{ github.run_id }}
+          path: v18_global/raw_capture/
+          if-no-files-found: warn
+          retention-days: 30
