@@ -1,0 +1,20 @@
+"""Build conservative source-scoped fixture candidates; never claim global identity."""
+import hashlib,json,sqlite3
+from pathlib import Path
+def run(folder=Path("v18_global")):
+    manifest=json.loads((folder/"manifest.json").read_text())
+    commit=manifest["source_commit"]
+    with sqlite3.connect(folder/"gfid.sqlite") as db:
+        db.execute("CREATE TABLE IF NOT EXISTS fixture_candidates (candidate_id TEXT, source_commit TEXT, dataset TEXT, row_index INTEGER, PRIMARY KEY(source_commit,dataset,row_index), FOREIGN KEY(source_commit,dataset,row_index) REFERENCES observations(source_commit,dataset,row_index))")
+        db.execute("PRAGMA foreign_keys=ON")
+        rows=db.execute("SELECT dataset,row_index,competition,season,home_raw,away_raw FROM observations WHERE source_commit=?",(commit,)).fetchall()
+        for dataset,i,competition,season,h,a in rows:
+            key=hashlib.sha256(json.dumps(["openfootball",competition,season,h,a],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            db.execute("INSERT OR IGNORE INTO fixture_candidates VALUES (?,?,?,?)",(key,commit,dataset,i))
+        groups=db.execute("SELECT candidate_id,count(*) FROM fixture_candidates WHERE source_commit=? GROUP BY candidate_id",(commit,)).fetchall()
+        if sum(n for _,n in groups)!=len(rows):raise ValueError("identity coverage mismatch")
+        report={"source_commit":commit,"observations":len(rows),"unique_candidate_groups":len(groups),"ambiguous_groups":sum(n>1 for _,n in groups),"canonical_identity_verified":False,"formal_eligible":False}
+        if db.execute("PRAGMA foreign_key_check").fetchone():raise ValueError("foreign key violation")
+    (folder/"identity_report.json").write_text(json.dumps(report,indent=2))
+    print(json.dumps(report))
+if __name__=="__main__":run()
