@@ -18,9 +18,14 @@ class FeedRecoveryWorkflowTests(unittest.TestCase):
         self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", recovery)
         self.assertIn("uses: ./.github/workflows/auto_run.yml", recovery)
         self.assertIn("workflow_call:", collector)
+        before_jobs, jobs = collector.split("\njobs:\n", 1)
+        self.assertNotIn("\nconcurrency:\n", before_jobs)
+        run_pipeline = jobs.split("\n  run_pipeline:\n", 1)[1]
         self.assertIn(
-            "group: ${{ github.event_name == 'pull_request' && 'jpi-v17-auto-run-pr' || 'jpi-v17-auto-run-production' }}",
-            collector,
+            "    concurrency:\n"
+            "      group: jpi-v17-auto-run-production\n"
+            "      cancel-in-progress: false",
+            run_pipeline,
         )
         self.assertNotIn("secrets: inherit", recovery)
         self.assertNotIn("actions/checkout", recovery)
