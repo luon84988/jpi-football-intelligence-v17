@@ -23,9 +23,23 @@ class Structure(HTMLParser):
             self.row=None
 
 def inspect(raw,charset):
-    html=raw.decode(charset,errors="strict")
+    declared=charset
+    meta=re.findall(rb'charset\s*=\s*["\']?([a-zA-Z0-9_-]+)',raw[:8192],re.I)
+    candidates=list(dict.fromkeys([x.decode("ascii") for x in meta]+[charset,"utf-8-sig","gb18030","gbk"]))
+    errors=[]
+    for encoding in candidates:
+        try:
+            html=raw.decode(encoding,errors="strict")
+            charset=encoding
+            break
+        except (UnicodeError,LookupError) as e:
+            errors.append({"encoding":encoding,"error":str(e)[:160]})
+    else:
+        charset="gb18030"
+        html=raw.decode(charset,errors="replace")
+    replacements=html.count("\ufffd")
     p=Structure();p.feed(html)
-    return {"sha256":hashlib.sha256(raw).hexdigest(),"charset":charset,"tags":p.tags.most_common(30),"classes":p.classes.most_common(60),"attributes":p.attrs.most_common(60),"row_examples":p.rows,"match_number_mentions":len(re.findall(r"周[一二三四五六日天]\\s*\\d{3}",html)),"status":"STRUCTURE_ONLY"}
+    return {"sha256":hashlib.sha256(raw).hexdigest(),"charset":charset,"declared_charset":declared,"decode_errors":errors,"replacement_count":replacements,"decode_quality":"LOSSY_DIAGNOSTIC_ONLY" if replacements else "STRICT","tags":p.tags.most_common(30),"classes":p.classes.most_common(60),"attributes":p.attrs.most_common(60),"row_examples":p.rows,"match_number_mentions":len(re.findall(r"周[一二三四五六日天]\\s*\\d{3}",html)),"status":"STRUCTURE_ONLY"}
 if __name__=="__main__":
     out=Path("v18_parser_diagnostics");out.mkdir(exist_ok=True)
     reports={}
