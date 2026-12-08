@@ -1,0 +1,20 @@
+name: V18 source expansion
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_source_expansion.py', '.github/workflows/v18-source-expansion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v18_source_expansion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v18-source-expansion
+          path: v18_source_expansion/
