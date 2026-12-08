@@ -2,7 +2,7 @@ name: V18 global league catalog
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['v18_global_catalog.py', 'v18_gfid_ingest.py', 'v18_gfid_quality.py', 'v18_gfid_identity.py', 'test_v18_gfid_identity.py', 'v18_gfid_observation_audit.py', 'v18_gfid_query.py', 'v18_gfid_team_profiles.py', 'v18_gfid_reconciliation.py', 'v18_gfid_team_registry.py', 'test_v18_gfid_team_registry.py', 'v18_gfid_provenance.py', 'v18_gfid_name_match.py', 'test_v18_gfid_name_match.py', 'v18_gfid_official_sources.py', 'test_v18_gfid_official_sources.py', 'v18_global/official_reference_sources.json', 'v18_gfid_official_entity_evidence.py', 'test_v18_gfid_official_entity_evidence.py', 'v18_global/official_reference_seed.json', 'v18_global/official_entity_evidence.json', '.github/workflows/v18-global-catalog.yml']
+    paths: ['v18_global_catalog.py', 'v18_gfid_ingest.py', 'v18_gfid_quality.py', 'v18_gfid_identity.py', 'test_v18_gfid_identity.py', 'v18_gfid_observation_audit.py', 'v18_gfid_query.py', 'v18_gfid_team_profiles.py', 'v18_gfid_reconciliation.py', 'v18_gfid_team_registry.py', 'test_v18_gfid_team_registry.py', 'test_v18_gfid_team_registry.py', 'v18_gfid_provenance.py', 'v18_gfid_name_match.py', 'test_v18_gfid_name_match.py', 'v18_gfid_official_sources.py', 'test_v18_gfid_official_sources.py', 'v18_global/official_reference_sources.json', 'v18_gfid_official_entity_evidence.py', 'test_v18_gfid_official_entity_evidence.py', 'v18_global/official_reference_seed.json', 'v18_global/official_entity_evidence.json', '.github/workflows/v18-global-catalog.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
       - run: python v18_global_catalog.py
       - run: python v18_gfid_ingest.py
       - run: python v18_gfid_quality.py
-      - run: python -m unittest test_v18_gfid_identity test_v18_gfid_name_match test_v18_gfid_team_registry
+      - run: python -m unittest test_v18_gfid_identity test_v18_gfid_name_match test_v18_gfid_team_registry test_v18_gfid_team_registry
       - run: python v18_gfid_identity.py
       - run: python v18_gfid_observation_audit.py v18_global/gfid.sqlite --output v18_global/gfid_observation_audit.json
       - run: python v18_gfid_query.py v18_global/gfid.sqlite en.1 --limit 5 --output v18_global/query_sample.json
