@@ -19,7 +19,7 @@ def calculate(root=Path("v18_global")):
         reviewers={x.get("reviewer_id") for x in group if x.get("reviewer_id")}
         independent={x.get("independent_reviewer_id") for x in group if x.get("independent_reviewer_id")}
         complete=all(all(x.get(k) for k in REQUIRED) and x.get("raw_response_sha256") and x.get("license_status") in ALLOWED_LICENSE and x.get("reviewer_id") and x.get("independent_reviewer_id") for x in group)
-        if official_id and len(sources)>=2 and len(hashes)>=2 and len(reviewers)>=1 and len(independent)>=1 and complete:
+        if official_id and len(sources)>=2 and len(hashes)>=2 and len(reviewers|independent)>=2 and all(x.get("reviewer_id") != x.get("independent_reviewer_id") for x in group) and complete:
             if kind in {"team","club"}: certified["team"].add(official_id)
             elif kind=="match": certified["match"].add(official_id)
     checks=("source_id","source_record_id","official_entity_id","official_name","jurisdiction","source_url","captured_at_utc","snapshot_sha256","raw_response_sha256","license_review","reviewer_id","independent_reviewer_id")
