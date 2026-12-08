@@ -6,12 +6,30 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: v18-gfid-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Restore last successful database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p v18_global
+          previous=$(gh run list --workflow v18-global-catalog.yml --branch research/v18-foundation --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$previous" ]; then
+            echo "No prior successful run; refusing silent database reset"
+            exit 1
+          fi
+          gh run download "$previous" -n v18-global-catalog -D /tmp/gfid-previous
+          test -s /tmp/gfid-previous/gfid.sqlite
+          cp /tmp/gfid-previous/gfid.sqlite v18_global/gfid.sqlite
+          echo "Restored run $previous"
       - run: python v18_global_catalog.py
       - run: python v18_gfid_ingest.py
       - run: python v18_gfid_quality.py
