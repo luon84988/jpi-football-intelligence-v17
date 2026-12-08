@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Evidence intake contract for official football entity records. Empty registry is intentional until official evidence is captured.",
+  "entity_types": [
+    "confederation",
+    "member_association",
+    "competition",
+    "season",
+    "club",
+    "team"
+  ],
+  "required_fields": [
+    "evidence_record_id",
+    "entity_type",
+    "source_id",
+    "source_record_id",
+    "official_entity_id",
+    "official_name",
+    "jurisdiction",
+    "source_url",
+    "captured_at_utc",
+    "snapshot_sha256",
+    "license_status",
+    "review_status"
+  ],
+  "allowed_review_status": [
+    "PENDING_REVIEW",
+    "VERIFIED",
+    "REJECTED",
+    "CONFLICT"
+  ],
+  "allowed_license_status": [
+    "PENDING",
+    "PUBLIC_TERMS_REVIEWED",
+    "LICENSED",
+    "RESTRICTED",
+    "PROHIBITED"
+  ],
+  "certification_rule": "No entity may receive canonical_gfid unless at least one authenticated official identifier and source record exist, applicable reuse rights are reviewed, and independent evidence/second reviewer requirements are met.",
+  "immutability_rule": "Append corrections as superseding records; never overwrite evidence snapshots.",
+  "records": []
+}
