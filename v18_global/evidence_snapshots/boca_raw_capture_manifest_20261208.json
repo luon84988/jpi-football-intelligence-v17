@@ -23,9 +23,9 @@
       "http_status": 200,
       "content_type": "text/html; charset=UTF-8",
       "bytes": 203655,
-      "raw_response_sha256": "0369f02533d36412cdbdca2ec727d533d0fefdc947f49312fb91d05189c64bae",
+      "raw_response_sha256": "90059640c4f239e2b7d10a9cf93058f1854df4619adbf5b3357c73074f717075",
       "capture_status": "CAPTURED",
-      "verification": "ZIP entry SHA-256 independently recomputed and matched manifest; HTML title identifies Clubes afiliados and body includes Boca Juniors and founding date."
+      "verification": "Independently recomputed from the permanently archived ZIP entry; matches embedded capture_manifest.json."
     },
     {
       "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
@@ -52,5 +52,13 @@
     "artifact_zip_sha256": "c98a8b690c8bb200808ea741101568dbcb3861cea1ff07a74a1a5b78d4e16c28",
     "archive_policy": "Immutable versioned Library object; do not overwrite. Future corrections must be separate dated archive objects.",
     "archive_scope": "Original raw source capture ZIP and manifest; does not confer copyright/reuse permission."
+  },
+  "archive_verification": {
+    "verified_at_utc": "2026-12-08T12:03:00Z",
+    "archive_sha256": "c98a8b690c8bb200808ea741101568dbcb3861cea1ff07a74a1a5b78d4e16c28",
+    "zip_entries_verified": 3,
+    "all_raw_hashes_match_embedded_capture_manifest": true,
+    "library_file_id": "libfile_24a221e683208191b9e142b5f6fe5893",
+    "library_path": "/JPi_GFID_Official_Evidence/GFID_BOCA_Official_Raw_Evidence_20261208.zip"
   }
 }
