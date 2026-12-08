@@ -51,6 +51,8 @@ jobs:
       - run: python -m unittest test_v18_gfid_certification_kpi
       - run: python v18_gfid_certification_kpi.py
       - run: python v18_gfid_name_match.py
+      - name: Audit Boca rights and dual-review gate (report-only; no certification)
+        run: python v18_gfid_dual_review_gate.py --report-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
