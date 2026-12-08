@@ -1,0 +1,20 @@
+name: V18 global league catalog
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_global_catalog.py', '.github/workflows/v18-global-catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python v18_global_catalog.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v18-global-catalog
+          path: v18_global/
