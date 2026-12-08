@@ -17,6 +17,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest -v test_v18_research
       - run: python v18_historical_run.py
+      - run: python v18_fusion_experiment.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
