@@ -1,0 +1,23 @@
+name: V18 Historical Research
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['.github/workflows/v18-historical.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_v18_research
+      - run: python v18_historical_run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v18-exploratory-history
+          path: v18_artifacts/
