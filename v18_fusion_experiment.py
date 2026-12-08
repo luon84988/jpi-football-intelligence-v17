@@ -5,6 +5,7 @@ from v18_openfootball import parse
 from v18_research_baseline import utc_time,elo,davidson
 from v18_goal_rates import predict
 from v18_ure import features,labels
+from v18_strength import ratings as dynamic_ratings
 
 def run(folder):
     folder=Path(folder)
@@ -25,15 +26,20 @@ def run(folder):
             ratings=elo(hist,r.kickoff)
             if r.home not in ratings or r.away not in ratings: continue
             p=davidson(ratings[r.home],ratings[r.away])
+            dyn=dynamic_ratings(hist,r.kickoff)
+            dp=davidson(dyn[r.home]["rating"],dyn[r.away]["rating"])
+            control=davidson(dyn[r.home]["base_elo"],dyn[r.away]["base_elo"])
             q=predict(hist,league,r.home,r.away,r.kickoff)["outcomes"]
             q={k:v/sum(q.values()) for k,v in q.items()}
             f=features(ratings[r.home],ratings[r.away],p,q)
             result.append({"id":r.match_id,"league":league,"date":r.kickoff,"outcome":r.outcome,
-                           "elo":p,"poisson":q,"fusion":{k:(p[k]+q[k])/2 for k in p},
+                           "elo":p,"dynamic":dp,"dynamic_control":control,"poisson":q,"fusion":{k:(p[k]+q[k])/2 for k in p},
                            "ure":f,"labels":labels(f,r.outcome)})
     if not result: raise ValueError("no evaluation samples")
     metrics={m:{"log_loss":sum(-math.log(max(r[m][r["outcome"]],1e-15)) for r in result)/len(result),
-                "accuracy":sum(max(r[m],key=r[m].get)==r["outcome"] for r in result)/len(result)} for m in ("elo","poisson","fusion")}
+                "brier":sum(sum((r[m][k]-int(k==r["outcome"]))**2 for k in ("H","D","A")) for r in result)/len(result),
+                "rps":sum(((r[m]["H"]-int(r["outcome"]=="H"))**2+(r[m]["H"]+r[m]["D"]-int(r["outcome"]!="A"))**2)/2 for r in result)/len(result),
+                "accuracy":sum(max(r[m],key=r[m].get)==r["outcome"] for r in result)/len(result)} for m in ("elo","poisson","fusion","dynamic","dynamic_control")}
     eligible=[r for r in result if r["ure"]["favorite"]]
     risk={}
     for feature in ("js_divergence_nats","elo_nonwin","score_nonwin"):
