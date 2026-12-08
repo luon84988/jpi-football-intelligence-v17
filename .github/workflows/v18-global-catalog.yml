@@ -33,7 +33,7 @@ jobs:
       - run: python v18_global_catalog.py
       - run: python v18_gfid_ingest.py
       - run: python v18_gfid_quality.py
-      - run: python -m unittest test_v18_gfid_identity test_v18_gfid_name_match test_v18_gfid_team_registry test_v18_gfid_team_registry
+      - run: python -m unittest test_v18_gfid_identity test_v18_gfid_name_match test_v18_gfid_team_registry
       - run: python v18_gfid_identity.py
       - run: python v18_gfid_observation_audit.py v18_global/gfid.sqlite --output v18_global/gfid_observation_audit.json
       - run: python v18_gfid_query.py v18_global/gfid.sqlite en.1 --limit 5 --output v18_global/query_sample.json
