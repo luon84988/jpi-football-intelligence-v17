@@ -1,0 +1,452 @@
+{
+  "schema_version": "external-benchmark-1.0",
+  "snapshot_id": "EXT-20261208-001",
+  "source": "用户提供：竞彩足球博弈分析模型推演",
+  "received_at": "2026-12-08T16:27:27+08:00",
+  "source_url": null,
+  "verification": "UNVERIFIED_USER_SUPPLIED",
+  "formal_eligible": false,
+  "training_eligible": false,
+  "market_features_allowed": false,
+  "round": "261208",
+  "matches": [
+    {
+      "match_id": "261208-001",
+      "league": "欧冠",
+      "home": "比利亚雷亚尔",
+      "away": "萨巴赫",
+      "kickoff_claimed": "2026-12-09T01:45:00+08:00",
+      "rank_claimed": {
+        "home": 24,
+        "away": 33
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 240,
+        "away": 10.85
+      },
+      "probabilities": {
+        "H": 0.74,
+        "D": null,
+        "A": null
+      },
+      "injury_claims": "维加/迪亚塔/萨利巴伤缺；弗伊斯/阿霍马克恢复训练；客队麦卡锡停赛",
+      "external_decision": "DROP",
+      "hard_gates_passed": 2,
+      "market_audit": {
+        "handicap_home": -2,
+        "odds_1x2": null,
+        "odds_handicap": [
+          1.9,
+          4.17,
+          2.68
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "H",
+        "probability": 0.42,
+        "price": 1.9,
+        "ev": -0.202,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-002",
+      "league": "欧冠",
+      "home": "维京",
+      "away": "费耶诺德",
+      "kickoff_claimed": "2026-12-09T01:45:00+08:00",
+      "rank_claimed": {
+        "home": 27,
+        "away": 32
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 30.7,
+        "away": 164
+      },
+      "probabilities": {
+        "H": 0.35,
+        "D": 0.28,
+        "A": 0.37
+      },
+      "injury_claims": "客队穆萨伤缺；主队后防轮换及停赛",
+      "external_decision": "SHADOW",
+      "hard_gates_passed": 2,
+      "market_audit": {
+        "handicap_home": 1,
+        "odds_1x2": [
+          2.22,
+          3.78,
+          2.36
+        ],
+        "odds_handicap": [
+          1.42,
+          4.5,
+          4.7
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "H",
+        "probability": 0.63,
+        "price": 1.42,
+        "ev": -0.1054,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-003",
+      "league": "英冠",
+      "home": "女王公园巡游者",
+      "away": "伍尔弗汉普顿",
+      "kickoff_claimed": "2026-12-09T03:45:00+08:00",
+      "rank_claimed": {
+        "home": 8,
+        "away": 1
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 47.5,
+        "away": 122
+      },
+      "probabilities": {
+        "H": 0.21,
+        "D": 0.27,
+        "A": 0.52
+      },
+      "injury_claims": "主队克拉克-索尔特及后防边路伤停；客队无重大核心伤停确认",
+      "external_decision": "SHADOW",
+      "hard_gates_passed": 3,
+      "market_audit": {
+        "handicap_home": 1,
+        "odds_1x2": [
+          2.95,
+          3.25,
+          2.03
+        ],
+        "odds_handicap": [
+          1.57,
+          3.82,
+          4.15
+        ],
+        "selection_market": "1X2",
+        "selection": "A",
+        "probability": 0.52,
+        "price": 2.03,
+        "ev": 0.0556,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-004",
+      "league": "欧冠",
+      "home": "罗马",
+      "away": "里斯本竞技",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 25,
+        "away": 9
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 228,
+        "away": 230
+      },
+      "probabilities": {
+        "H": 0.44,
+        "D": 0.28,
+        "A": 0.28
+      },
+      "injury_claims": "罗马佩莱格里尼及边卫缺阵；客队约安尼迪斯及边路缺阵",
+      "external_decision": "SHADOW",
+      "hard_gates_passed": 3,
+      "market_audit": {
+        "handicap_home": -1,
+        "odds_1x2": [
+          1.35,
+          4.7,
+          5.38
+        ],
+        "odds_handicap": [
+          2.1,
+          3.54,
+          2.63
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "A",
+        "probability": 0.56,
+        "price": 2.63,
+        "ev": 0.4728,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-005",
+      "league": "欧冠",
+      "home": "拜仁慕尼黑",
+      "away": "布拉格斯拉维亚",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 15,
+        "away": 35
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 321,
+        "away": 47
+      },
+      "probabilities": {
+        "H": 0.68,
+        "D": null,
+        "A": null
+      },
+      "injury_claims": "凯恩/穆西亚拉/诺伊尔伤缺，外部标注L3",
+      "external_decision": "DROP",
+      "hard_gates_passed": 2,
+      "market_audit": {
+        "handicap_home": -2,
+        "odds_1x2": null,
+        "odds_handicap": [
+          2.05,
+          4.15,
+          2.44
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "H",
+        "probability": 0.33,
+        "price": 2.05,
+        "ev": -0.3235,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-006",
+      "league": "欧冠",
+      "home": "巴塞罗那",
+      "away": "曼彻斯特城",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 4,
+        "away": 8
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 584,
+        "away": 900
+      },
+      "probabilities": {
+        "H": 0.33,
+        "D": 0.27,
+        "A": 0.4
+      },
+      "injury_claims": "亚马尔/佩德里/德容缺阵，外部标注L3；曼城阵容完整度占优",
+      "external_decision": "CANDIDATE",
+      "hard_gates_passed": 4,
+      "market_audit": {
+        "handicap_home": -1,
+        "odds_1x2": [
+          1.77,
+          4.1,
+          3.03
+        ],
+        "odds_handicap": [
+          3.11,
+          3.96,
+          1.77
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "A",
+        "probability": 0.67,
+        "price": 1.77,
+        "ev": 0.1859,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-007",
+      "league": "欧冠",
+      "home": "那不勒斯",
+      "away": "布鲁日",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 28,
+        "away": 13
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 229,
+        "away": 104
+      },
+      "probabilities": {
+        "H": 0.55,
+        "D": 0.25,
+        "A": 0.2
+      },
+      "injury_claims": "主队门将/中卫伤缺；德布劳内回归",
+      "external_decision": "SHADOW",
+      "hard_gates_passed": 3,
+      "market_audit": {
+        "handicap_home": -1,
+        "odds_1x2": [
+          1.6,
+          4,
+          3.8
+        ],
+        "odds_handicap": [
+          2.71,
+          3.7,
+          2
+        ],
+        "selection_market": "1X2",
+        "selection": "H",
+        "probability": 0.55,
+        "price": 1.6,
+        "ev": -0.12,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-008",
+      "league": "欧冠",
+      "home": "阿斯顿维拉",
+      "away": "巴黎圣日耳曼",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 11,
+        "away": 2
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 316,
+        "away": 773
+      },
+      "probabilities": {
+        "H": 0.3,
+        "D": 0.27,
+        "A": 0.43
+      },
+      "injury_claims": "双方中前场核心缺阵，具体名单未知",
+      "external_decision": "CANDIDATE",
+      "hard_gates_passed": 4,
+      "market_audit": {
+        "handicap_home": 1,
+        "odds_1x2": [
+          3.6,
+          4.1,
+          1.62
+        ],
+        "odds_handicap": [
+          1.95,
+          3.7,
+          2.81
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "H",
+        "probability": 0.57,
+        "price": 1.95,
+        "ev": 0.1115,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-009",
+      "league": "欧冠",
+      "home": "雅典AEK",
+      "away": "加拉塔萨雷",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 31,
+        "away": 14
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 29.3,
+        "away": 184
+      },
+      "probabilities": {
+        "H": 0.39,
+        "D": 0.28,
+        "A": 0.33
+      },
+      "injury_claims": "客队奥斯梅恩/莱昂伤缺",
+      "external_decision": "CANDIDATE",
+      "hard_gates_passed": 4,
+      "market_audit": {
+        "handicap_home": 1,
+        "odds_1x2": [
+          2.65,
+          3.55,
+          2.08
+        ],
+        "odds_handicap": [
+          1.54,
+          3.85,
+          4.35
+        ],
+        "selection_market": "HANDICAP_1X2",
+        "selection": "H",
+        "probability": 0.67,
+        "price": 1.54,
+        "ev": 0.0318,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    },
+    {
+      "match_id": "261208-010",
+      "league": "欧冠",
+      "home": "曼彻斯特联",
+      "away": "莱比锡红牛",
+      "kickoff_claimed": "2026-12-09T04:00:00+08:00",
+      "rank_claimed": {
+        "home": 19,
+        "away": 23
+      },
+      "lineup_value_eur_million_claimed": {
+        "home": 421,
+        "away": 170
+      },
+      "probabilities": {
+        "H": 0.47,
+        "D": 0.26,
+        "A": 0.27
+      },
+      "injury_claims": "曼联中后场及锋线多点伤缺",
+      "external_decision": "DROP",
+      "hard_gates_passed": 3,
+      "market_audit": {
+        "handicap_home": -1,
+        "odds_1x2": [
+          1.84,
+          4,
+          2.9
+        ],
+        "odds_handicap": [
+          3.25,
+          4,
+          1.72
+        ],
+        "selection_market": "1X2",
+        "selection": "H",
+        "probability": 0.47,
+        "price": 1.84,
+        "ev": -0.1352,
+        "opening_closing_status": "NOT_AVAILABLE"
+      },
+      "result": null,
+      "verification": "PENDING"
+    }
+  ],
+  "notes": [
+    "All fixture and injury claims require independent verification; no source URLs or reproducible model inputs supplied.",
+    "Null probabilities must not be imputed. External predictions are benchmark targets, not observed outcomes.",
+    "Market audit is isolated from odds-free model features. Handicap is always from home perspective.",
+    "Original external report was supplied in chat; this is structured extraction, not verbatim archive."
+  ]
+}
