@@ -14,7 +14,7 @@ def run():
                 paths=subprocess.check_output(["git","-C",tmp,"ls-tree","-r","--name-only","HEAD"],text=True).splitlines()
                 reports.append({"source":name,"commit":sha,"files":len(paths),"data_paths":[p for p in paths if p.endswith((".json",".txt",".csv"))],"status":"DISCOVERED","license":"PUBLIC_DOMAIN_REVIEWED"})
         except Exception as e:reports.append({"source":name,"status":"FAILED","error":str(e)[:200]})
-    for league in ("bl1","bl2","bl3"):
+    for league in ("bl1","bl2"):
         try:
             url="https://api.openligadb.de/getmatchdata/"+league+"/2026"
             with urlopen(Request(url,headers={"User-Agent":"JPi research source probe"}),timeout=30) as r:raw=r.read(8000001)
