@@ -11,6 +11,7 @@ def run(folder=Path("v18_source_expansion")):
         if name not in ("worldcup.json","euro.json"):continue
         for path in source["data_paths"]:
             if not re.fullmatch(r"\d{4}/(?:worldcup|clubworldcup|euro)\.json",path):continue
+            if int(path.split('/')[0])<2020:continue
             url=f"https://raw.githubusercontent.com/openfootball/{name}/{source['commit']}/{path}"
             with urlopen(Request(url,headers={"User-Agent":"JPi research"}),timeout=30) as r:raw=r.read(8000001)
             if len(raw)>8000000:raise ValueError("oversized")
