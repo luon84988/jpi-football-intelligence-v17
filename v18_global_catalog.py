@@ -15,7 +15,8 @@ def run():
     sha=json.loads(get(ROOT+"/commits/master"))["sha"]
     entries=json.loads(get(ROOT+"/git/trees/"+sha+"?recursive=1"))
     if entries.get("truncated"): raise ValueError("incomplete tree")
-    paths=[x["path"] for x in entries["tree"] if x["type"]=="blob" and re.fullmatch(r"(202[2-6](?:-2[3-7])?)/[a-z]{2,3}\\.[1-4]\\.json",x["path"])]
+    paths=[x["path"] for x in entries["tree"] if x["type"]=="blob" and re.fullmatch(r"(202[2-6](?:-2[3-7])?)/[a-z]{2,3}\.[1-4]\.json",x["path"])]
+    (out/"discovery.json").write_text(json.dumps({"source_commit":sha,"tree_count":len(entries["tree"]),"selected":paths,"examples":[x["path"] for x in entries["tree"][:100]]},indent=2))
     if not paths: raise ValueError("empty catalog")
     def collect(path):
         url="https://raw.githubusercontent.com/openfootball/football.json/"+sha+"/"+path
