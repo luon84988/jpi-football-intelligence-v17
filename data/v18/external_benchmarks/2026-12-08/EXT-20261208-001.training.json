@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "EXT-20261208-001",
+  "snapshot_path": "data/v18/external_benchmarks/2026-12-08/EXT-20261208-001.json",
+  "snapshot_blob_sha": "125792bfc73a236263cf09c1291c7912dfd53305",
+  "user_authorized_training": true,
+  "stage": "PENDING_VERIFICATION_AND_LABELS",
+  "teacher_targets": {
+    "enabled_for_research": true,
+    "complete_vectors": 8,
+    "partial_vectors": 2,
+    "partial_policy": "masked_binary_home_win_only",
+    "weight": 0,
+    "weight_policy": "zero until independently validated and tuned on separate development data"
+  },
+  "supervised": {
+    "eligible": false,
+    "requires": [
+      "verified fixture identity",
+      "verified final regulation-time score",
+      "verified pre-match feature provenance",
+      "chronological split",
+      "no overlap with evaluation fixtures"
+    ]
+  },
+  "excluded_features": [
+    "market_audit",
+    "external_decision",
+    "hard_gates_passed"
+  ],
+  "injury_claims": "unverified; not factual training features until verified",
+  "evaluation": "compare teacher and independent model on frozen predictions; do not train on held-out evaluation fixtures",
+  "minimum_sample_policy": "ten fixtures are pilot only; no production parameter update",
+  "preserve_original": true
+}
