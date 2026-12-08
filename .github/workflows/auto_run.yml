@@ -32,10 +32,6 @@ on:
     - cron: '20 13 * * *'
     - cron: '30 13 * * *'
 
-concurrency:
-  # Keep PR-only validation separate so it cannot cancel or block a production schedule/recovery run.
-  group: ${{ github.event_name == 'pull_request' && 'jpi-v17-auto-run-pr' || 'jpi-v17-auto-run-production' }}
-  cancel-in-progress: false
 
 env:
   JPI_ALLOW_THIRD_PARTY_OBSERVATIONS: '1'
@@ -65,6 +61,11 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
   run_pipeline:
+    # Serialize only the credential-bearing production job. Hosted validation must remain runnable
+    # while an approved self-hosted runner is temporarily unavailable.
+    concurrency:
+      group: jpi-v17-auto-run-production
+      cancel-in-progress: false
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test_export
     runs-on: self-hosted

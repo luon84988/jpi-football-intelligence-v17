@@ -32,11 +32,16 @@ class AutoRunWorkflowContractTests(unittest.TestCase):
         self.assertIn("      SITES_SERVICE_TOKEN:\n        required: false", reusable)
         self.assertIn("      API_KEY:\n        required: false", reusable)
 
-    def test_pull_request_validation_uses_a_separate_concurrency_group(self):
+    def test_hosted_validation_is_not_blocked_by_production_concurrency(self):
         source = WORKFLOW.read_text(encoding="utf-8")
+        before_jobs, jobs = source.split("\njobs:\n", 1)
+        self.assertNotIn("\nconcurrency:\n", before_jobs)
+        run_pipeline = jobs.split("\n  run_pipeline:\n", 1)[1]
         self.assertIn(
-            "group: ${{ github.event_name == 'pull_request' && 'jpi-v17-auto-run-pr' || 'jpi-v17-auto-run-production' }}",
-            source,
+            "    concurrency:\n"
+            "      group: jpi-v17-auto-run-production\n"
+            "      cancel-in-progress: false",
+            run_pipeline,
         )
 
 
