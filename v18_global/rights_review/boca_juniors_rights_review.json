@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "entity": "Club Atlético Boca Juniors Asociación Civil",
+  "review_status": "PENDING_LEGAL_REVIEW",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "BOCA_OFFICIAL_STATUTE",
+      "url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "observed_terms": "Official page footer states © 2025 Club Atlético Boca Juniors. Todos los derechos reservados.",
+      "implication": "Public access is not a blanket data-reuse licence. Restrict ingestion to minimum factual identity fields pending legal review; do not bulk-copy statute text, images, logos or site content."
+    },
+    {
+      "source_id": "BOCA_SHOP_TERMS",
+      "url": "https://www.bocashop.com.ar/terminos-y-condiciones/",
+      "observed_terms": "Terms describe rights reserved for shop website content including text, logos, graphics, design, database and software.",
+      "scope_caveat": "Terms expressly describe shop.bocajuniors.com.ar and should not automatically be treated as the licence governing every club domain or government publication.",
+      "implication": "No permission for bulk extraction or reuse established by this document."
+    },
+    {
+      "source_id": "AFA_AFFILIATED_CLUBS",
+      "url": "https://www.afa.com.ar/4748/pages/clubes-afiliados",
+      "observed_terms": "Official AFA affiliated-club directory publicly identifies Boca Juniors.",
+      "implication": "Public visibility established; explicit reuse licence not yet established."
+    },
+    {
+      "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
+      "url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
+      "observed_terms": "Official Gazette states its electronic edition has legal validity under Decree 207/2016.",
+      "implication": "Authenticity of official publication stated; a separate machine-readable reuse licence assessment remains open."
+    }
+  ],
+  "approved_use": "No bulk reuse or commercial redistribution approved. Pending legal review, retain only minimal factual identifiers and source references; do not store club marks, images or substantial copyrighted text.",
+  "automation_policy": "Use only ordinary public access without authentication circumvention, CAPTCHA bypass, rate-limit evasion or prohibited scraping. If site terms prohibit automated access, use manual capture or request written permission.",
+  "decision": "PENDING; no license_status upgrade authorized"
+}
