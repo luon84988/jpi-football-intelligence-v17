@@ -26,6 +26,9 @@ def run():
             reports.append({"source":"OpenLigaDB","league":league,"url":url,"records":len(rows),"finished":len(dates),"latest_finished":max(dates,default=None),"sha256":hashlib.sha256(raw).hexdigest(),"status":"QUARANTINED","license":"ODbL_REVIEW_REQUIRED"})
         except Exception as e:reports.append({"source":"OpenLigaDB","league":league,"status":"FAILED","error":str(e)[:200]})
     (out/"report.json").write_text(json.dumps({"collected_at":datetime.now(timezone.utc).isoformat(),"sources":reports,"formal_eligible":False},indent=2))
-    for r in reports:print(json.dumps({k:v for k,v in r.items() if k!="data_paths"}))
+    for r in reports:
+        print(json.dumps({k:v for k,v in r.items() if k!="data_paths"}))
+        if "data_paths" in r:
+            print(json.dumps({"source":r["source"],"json_paths":[p for p in r["data_paths"] if p.endswith(".json")],"text_examples":[p for p in r["data_paths"] if p.endswith(".txt")][:20]}))
     if any(r["status"]=="FAILED" for r in reports):raise SystemExit(1)
 if __name__=="__main__":run()
