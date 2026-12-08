@@ -10,7 +10,7 @@ def run(folder=Path("v18_global")):
     with sqlite3.connect(folder/"gfid.sqlite") as db:
         # Derive candidates from current-commit eligible observations, never from the
         # append-across-runs team_candidates cache.
-        rows=db.execute("""SELECT DISTINCT substr(competition,1,2) AS country_code, raw_name
+        rows=db.execute("""SELECT DISTINCT substr(competition,1,instr(competition,'.')-1) AS country_code, raw_name
           FROM (
             SELECT competition,home_raw AS raw_name FROM observations
              WHERE source_commit=? AND substr(competition,-2) IN ('.1','.2')
@@ -22,10 +22,10 @@ def run(folder=Path("v18_global")):
           ORDER BY country_code,raw_name""",(commit,commit)).fetchall()
         stats=db.execute("""SELECT country_code,raw_name,COUNT(*),COUNT(DISTINCT competition),MIN(match_date),MAX(match_date)
           FROM (
-            SELECT substr(competition,1,2) AS country_code,competition,match_date,home_raw AS raw_name
+            SELECT substr(competition,1,instr(competition,'.')-1) AS country_code,competition,match_date,home_raw AS raw_name
               FROM observations WHERE source_commit=? AND substr(competition,-2) IN ('.1','.2')
             UNION ALL
-            SELECT substr(competition,1,2),competition,match_date,away_raw
+            SELECT substr(competition,1,instr(competition,'.')-1),competition,match_date,away_raw
               FROM observations WHERE source_commit=? AND substr(competition,-2) IN ('.1','.2')
           )
           WHERE raw_name IS NOT NULL AND trim(raw_name)<>''
