@@ -2,7 +2,7 @@ name: V18 Historical Research
 on:
   push:
     branches: [research/v18-foundation]
-    paths: ['.github/workflows/v18-historical.yml']
+    paths: ['.github/workflows/v18-historical.yml', 'v18_openfootball.py', 'v18_historical_run.py', 'v18_walk_forward.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,7 @@ jobs:
       - run: python -m unittest -v test_v18_research
       - run: python v18_historical_run.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: v18-exploratory-history
           path: v18_artifacts/
