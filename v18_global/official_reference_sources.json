@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "purpose": "GFID official reference-source registry; registration is not proof of API access or reuse permission",
+  "policy": {
+    "default_status": "PENDING_ACCESS_AND_LICENSE_REVIEW",
+    "no_unauthorized_scraping": true,
+    "no_assumed_api_access": true,
+    "no_formal_identity_certification_from_single_source": true,
+    "retain_source_url_capture_time_content_hash_and_license_evidence": true
+  },
+  "sources": [
+    {
+      "source_id": "FIFA_PFL",
+      "publisher": "FIFA",
+      "name": "Professional Football Landscape",
+      "url": "https://inside.fifa.com/advancing-football/about-landscape",
+      "source_class": "OFFICIAL_REFERENCE",
+      "data_domains": [
+        "member_associations",
+        "professional_league_landscape",
+        "league_structure",
+        "club_landscape_aggregates"
+      ],
+      "availability": "PUBLIC_FREE_ACCESS",
+      "freshness": "REGULAR_NOT_LIVE",
+      "granularity": "AGGREGATED",
+      "reuse_status": "REVIEW_REQUIRED",
+      "identity_use": "REFERENCE_ONLY",
+      "limitations": [
+        "Not a live fixture/results feed",
+        "Does not provide individual player data",
+        "Data is supplied via FIFA member associations"
+      ]
+    },
+    {
+      "source_id": "FIFA_DATA_PLATFORM",
+      "publisher": "FIFA",
+      "name": "FIFA Football Data Platform / Data Hub",
+      "url": "https://inside.fifa.com/innovation/innovating-the-game/football-data-ecosystem",
+      "source_class": "OFFICIAL_MATCH_DATA",
+      "data_domains": [
+        "official_competition_fixtures",
+        "squads",
+        "lineups",
+        "match_events",
+        "match_statistics"
+      ],
+      "availability": "RESTRICTED_STAKEHOLDER_ACCESS",
+      "freshness": "TOURNAMENT_DEPENDENT",
+      "granularity": "MATCH_LEVEL_AND_EVENT_LEVEL",
+      "reuse_status": "WRITTEN_PERMISSION_OR_LICENSE_REQUIRED",
+      "identity_use": "AUTHORITATIVE_WHEN_AUTHENTICATED",
+      "limitations": [
+        "Access limited to participating teams, match officials, FIFA staff and specified accredited media",
+        "Do not assume public API access"
+      ]
+    },
+    {
+      "source_id": "FIFA_COMPETITION_OFFICIAL",
+      "publisher": "FIFA",
+      "name": "FIFA official competition pages and match reports",
+      "url": "https://www.fifa.com/",
+      "source_class": "OFFICIAL_COMPETITION_REFERENCE",
+      "data_domains": [
+        "competition_identity",
+        "official_match_reports",
+        "published_results",
+        "team_participation"
+      ],
+      "availability": "PUBLIC_WEB_PAGES_VARIES_BY_COMPETITION",
+      "freshness": "EVENT_DEPENDENT",
+      "granularity": "COMPETITION_AND_MATCH",
+      "reuse_status": "TERMS_REVIEW_REQUIRED",
+      "identity_use": "PRIMARY_EVIDENCE_WITH_CAPTURE",
+      "limitations": [
+        "Page availability and structured access vary",
+        "Public visibility does not grant bulk reuse rights"
+      ]
+    },
+    {
+      "source_id": "UEFA_OFFICIAL",
+      "publisher": "UEFA",
+      "name": "UEFA competitions and official data",
+      "url": "https://www.uefa.com/",
+      "source_class": "OFFICIAL_COMPETITION_REFERENCE",
+      "data_domains": [
+        "competition_identity",
+        "fixtures",
+        "results",
+        "club_participation",
+        "official_match_reports"
+      ],
+      "availability": "PUBLIC_WEB_PAGES_AND_RESTRICTED_DATA_SERVICES",
+      "freshness": "EVENT_DEPENDENT",
+      "granularity": "COMPETITION_AND_MATCH",
+      "reuse_status": "RIGHTS_AND_TERMS_REVIEW_REQUIRED",
+      "identity_use": "PRIMARY_EVIDENCE_WITH_CAPTURE",
+      "limitations": [
+        "UEFA rules reserve/exploit specified match-data and statistics rights",
+        "Do not assume bulk reuse or API access"
+      ]
+    },
+    {
+      "source_id": "NATIONAL_ASSOCIATIONS",
+      "publisher": "FIFA_MEMBER_ASSOCIATIONS",
+      "name": "National football association official records",
+      "url": "https://inside.fifa.com/associations",
+      "source_class": "OFFICIAL_NATIONAL_REFERENCE",
+      "data_domains": [
+        "national_team_identity",
+        "domestic_competition_identity",
+        "club_registration",
+        "official_results"
+      ],
+      "availability": "COUNTRY_SPECIFIC",
+      "freshness": "COUNTRY_SPECIFIC",
+      "granularity": "ASSOCIATION_COMPETITION_AND_MATCH",
+      "reuse_status": "PER_SOURCE_REVIEW_REQUIRED",
+      "identity_use": "PRIMARY_EVIDENCE_WITH_CAPTURE",
+      "limitations": [
+        "211 associations have different publication and access practices",
+        "Must register each association source separately"
+      ]
+    },
+    {
+      "source_id": "OPENFOOTBALL_RESEARCH",
+      "publisher": "OpenFootball contributors",
+      "name": "OpenFootball football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "source_class": "COMMUNITY_RESEARCH_FEED",
+      "data_domains": [
+        "fixtures",
+        "historical_results",
+        "team_name_candidates"
+      ],
+      "availability": "PUBLIC_REPOSITORY",
+      "freshness": "COMMUNITY_MAINTAINED",
+      "granularity": "MATCH_LEVEL",
+      "reuse_status": "VERIFY_REPOSITORY_LICENSE_PER_SNAPSHOT",
+      "identity_use": "CANDIDATE_ONLY",
+      "limitations": [
+        "Not an official source",
+        "Must not self-validate official identity"
+      ]
+    }
+  ],
+  "required_capture_fields": [
+    "source_id",
+    "canonical_url",
+    "retrieved_at_utc",
+    "content_sha256",
+    "source_revision_or_etag",
+    "license_status",
+    "terms_snapshot_or_reference",
+    "access_method",
+    "data_domain",
+    "record_locator",
+    "reviewer",
+    "reviewed_at_utc"
+  ]
+}
