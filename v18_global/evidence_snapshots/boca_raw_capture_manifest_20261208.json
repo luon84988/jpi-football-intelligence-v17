@@ -44,5 +44,13 @@
     "Capture does not imply reuse permission. Legal review remains pending.",
     "AFA and club page content may be copyrighted; only minimal factual identity assertions are eligible for further review.",
     "No second reviewer attestation has been recorded; no GFID certification granted."
-  ]
+  ],
+  "long_term_archive": {
+    "status": "ARCHIVED_IN_CHATGPT_LIBRARY",
+    "library_path": "/JPi_GFID_Official_Evidence/GFID_BOCA_Official_Raw_Evidence_20261208.zip",
+    "library_file_id": "libfile_24a221e683208191b9e142b5f6fe5893",
+    "artifact_zip_sha256": "c98a8b690c8bb200808ea741101568dbcb3861cea1ff07a74a1a5b78d4e16c28",
+    "archive_policy": "Immutable versioned Library object; do not overwrite. Future corrections must be separate dated archive objects.",
+    "archive_scope": "Original raw source capture ZIP and manifest; does not confer copyright/reuse permission."
+  }
 }
