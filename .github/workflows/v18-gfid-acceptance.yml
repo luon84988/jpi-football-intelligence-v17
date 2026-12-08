@@ -1,0 +1,20 @@
+name: V18 GFID acceptance
+on:
+  push:
+    branches: [research/v18-foundation]
+    paths: ['v18_gfid_acceptance.py', 'test_v18_gfid_acceptance.py', '.github/workflows/v18-gfid-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest test_v18_gfid_acceptance
+      - run: python v18_gfid_acceptance.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gfid-acceptance-report
+          path: gfid_acceptance_report.json
+      - run: python v18_gfid_acceptance.py --enforce
