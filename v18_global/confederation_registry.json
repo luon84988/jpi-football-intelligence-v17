@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "source_id": "FIFA_MEMBER_ASSOCIATIONS",
+  "source_url": "https://inside.fifa.com/associations",
+  "retrieval_status": "OFFICIAL_REFERENCE_CONFIRMED_MEMBER_LIST_NOT_YET_SNAPSHOTTED",
+  "expected_member_association_count": 211,
+  "confederations": [
+    {
+      "confederation_id": "AFC",
+      "official_name": "Asian Football Confederation",
+      "region": "Asia",
+      "source_url": "https://www.the-afc.com/"
+    },
+    {
+      "confederation_id": "CAF",
+      "official_name": "Confédération Africaine de Football",
+      "region": "Africa",
+      "source_url": "https://www.cafonline.com/"
+    },
+    {
+      "confederation_id": "CONCACAF",
+      "official_name": "Confederation of North, Central America and Caribbean Association Football",
+      "region": "North America, Central America and Caribbean",
+      "source_url": "https://www.concacaf.com/"
+    },
+    {
+      "confederation_id": "CONMEBOL",
+      "official_name": "Confederación Sudamericana de Fútbol",
+      "region": "South America",
+      "source_url": "https://www.conmebol.com/"
+    },
+    {
+      "confederation_id": "OFC",
+      "official_name": "Oceania Football Confederation",
+      "region": "Oceania",
+      "source_url": "https://www.oceaniafootball.com/"
+    },
+    {
+      "confederation_id": "UEFA",
+      "official_name": "Union of European Football Associations",
+      "region": "Europe",
+      "source_url": "https://www.uefa.com/"
+    }
+  ],
+  "member_associations": [],
+  "note": "The six confederations and FIFA's stated total of 211 member associations are official reference facts. Individual association rows remain empty until captured from FIFA's current official directory and checked; no names or confederation assignments are fabricated."
+}
