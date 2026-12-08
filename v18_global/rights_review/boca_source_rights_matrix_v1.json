@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "entity": "Club Atlético Boca Juniors Asociación Civil",
+  "review_scope": "Minimum factual identity fields only; no bulk copying, redistribution, logos, images, or substantial text pending permission review.",
+  "status": "PENDING_LEGAL_REVIEW",
+  "policy": "This is an internal issue register, not a legal opinion. Public availability and official status do not by themselves establish permission for automated extraction, retention, or commercial reuse.",
+  "sources": [
+    {
+      "source_id": "BOCA_OFFICIAL_STATUTE",
+      "url": "https://www.bocajuniors.com.ar/club/estatuto",
+      "captured_raw_sha256": "3bea2991db879713e9dfdfe32d743e033e7d0dc60cc2434d0aaae736a840b247",
+      "review_questions": [
+        "Does the site publish terms governing automated access and reuse of factual entity identifiers?",
+        "Does copyright notice limit reuse of extracted text beyond minimal facts?",
+        "Is retaining the full response body permitted, or must archive be limited to a source URL, timestamp and hash?"
+      ],
+      "decision": "PENDING",
+      "reviewer_id": null,
+      "reviewed_at_utc": null,
+      "legal_basis_url": null
+    },
+    {
+      "source_id": "AFA_OFFICIAL_AFFILIATED_CLUBS",
+      "url": "https://www.afa.com.ar/501/posts/clubes-afiliados-2025",
+      "captured_raw_sha256": "0369f02533d36412cdbdca2ec727d533d0fefdc947f49312fb91d05189c64bae",
+      "review_questions": [
+        "Are automated access and reuse governed by published terms?",
+        "Does the AFA directory carry a database right or other reuse restriction?",
+        "Can the specific club name/affiliation fact be retained and used in a commercial entity registry?"
+      ],
+      "decision": "PENDING",
+      "reviewer_id": null,
+      "reviewed_at_utc": null,
+      "legal_basis_url": null
+    },
+    {
+      "source_id": "ARGENTINA_OFFICIAL_GAZETTE",
+      "url": "https://otslist.boletinoficial.gob.ar/ots/download/6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932/0/",
+      "captured_raw_sha256": "6c4e447ece8bdd22dc7b8d7460eea79a868f33a3b9f108849f62e5a34b2db932",
+      "review_questions": [
+        "Does the Official Gazette legal-validity statement also define reuse rights for the publication and its PDF?",
+        "Are machine-readable extraction, long-term retention and commercial use permitted?",
+        "Are any terms or government open-data policies incorporated by reference?"
+      ],
+      "decision": "PENDING",
+      "reviewer_id": null,
+      "reviewed_at_utc": null,
+      "legal_basis_url": null
+    }
+  ],
+  "approved_scope": null,
+  "reviewer_signoff": null
+}
