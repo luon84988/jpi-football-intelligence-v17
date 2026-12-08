@@ -31,6 +31,6 @@ def capture(out=Path("v18_global/raw_capture")):
   except Exception as exc:
    row.update(status="FAILED",error=type(exc).__name__+": "+str(exc)[:500])
   results.append(row)
- (out/"capture_manifest.json").write_text(json.dumps({"schema_version":"1.0","policy":"Public unauthenticated HTTP only; no CAPTCHA bypass, login, proxy rotation or rate-limit evasion. Captured source bytes are retained as a restricted workflow artifact pending rights review; this workflow does not grant reuse rights.","results":results},ensure_ascii=False,indent=2)+"\\n")
+ (out/"capture_manifest.json").write_text(json.dumps({"schema_version":"1.0","policy":"Public unauthenticated HTTP only; no CAPTCHA bypass, login, proxy rotation or rate-limit evasion. Captured source bytes are retained as a restricted workflow artifact pending rights review; this workflow does not grant reuse rights.","results":results},ensure_ascii=False,indent=2)+"\n")
  print(json.dumps(results,ensure_ascii=False))
 if __name__=="__main__":capture()
