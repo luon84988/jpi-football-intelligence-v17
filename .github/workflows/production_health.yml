@@ -8,7 +8,8 @@ on:
       - 'export_data.py'
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,27,47 3-13 * * *'
+    - cron: '17 0-2,14-23 * * *'
 permissions:
   contents: read
 jobs:
@@ -37,12 +38,12 @@ jobs:
         run: python scripts/monitor_production.py
 
 
-      - name: Collect fresh public evidence only for an unavailable feed
-        if: steps.probe.outcome == 'failure' && steps.probe.outputs.refresh == 'yes' && github.ref == 'refs/heads/main'
+      - name: Collect fresh public evidence for renewal or recovery
+        if: steps.probe.outputs.refresh == 'yes' && github.ref == 'refs/heads/main'
         id: collect
         run: python scripts/domestic.py
       - name: Persist cross-checked observations and verify the live feed
-        if: steps.probe.outcome == 'failure' && steps.collect.outcome == 'success'
+        if: steps.collect.outcome == 'success'
         env:
           JPI_API_URL: ${{ vars.JPI_API_URL }}
           SITES_SERVICE_TOKEN: ${{ secrets.SITES_SERVICE_TOKEN }}
