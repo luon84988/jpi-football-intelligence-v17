@@ -33,3 +33,18 @@ class ObservationRecoveryTests(unittest.TestCase):
         self.assertIn("python scripts/upload_observations.py\n          python scripts/monitor_production.py", source)
         self.assertIn("steps.collect.outcome != 'success'\n        run: exit 2", source)
         self.assertNotIn("contents: write", source)
+
+    def test_renewal_only_after_eight_minutes(self):
+        from datetime import datetime, timedelta, timezone
+        from scripts import monitor_production as monitor
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "result"
+            for age, observed, expected in [(60, True, ""), (600, True, "refresh=yes\n"), (600, False, "")]:
+                path.write_text("")
+                payload = dict(source="test", updatedAt=(datetime.now(timezone.utc)-timedelta(seconds=age)).isoformat())
+                with patch.dict(os.environ, GITHUB_OUTPUT=str(path), JPI_API_URL="https://example.com"), \
+                     patch.object(monitor, "read_current_feed", return_value=payload), \
+                     patch.object(monitor, "observation_source", return_value=observed), \
+                     patch.object(monitor, "build_dashboard_payload", return_value=dict(matches=[{}])):
+                    self.assertEqual(monitor.check(), 0)
+                self.assertEqual(path.read_text(), expected)
