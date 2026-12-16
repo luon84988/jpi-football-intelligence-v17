@@ -33,6 +33,16 @@ def read_current_feed(endpoint: str) -> dict:
         return fetch_live_data(endpoint)
 
 
+def request_observation_refresh(exc):
+    """Signal a separate recovery step. Never retry 567 or publish from the monitor."""
+    output = os.environ.get("GITHUB_OUTPUT")
+    if (output and isinstance(exc, LiveHTTPError) and exc.status == 503
+            and exc.upstream_status == 567 and exc.upstream_outcome == "http_error"
+            and os.environ.get("JPI_ALLOW_THIRD_PARTY_OBSERVATIONS") == "1"):
+        with open(output, "a", encoding="utf-8") as stream:
+            stream.write("refresh=yes\n")
+
+
 def check():
     base = os.environ.get("JPI_API_URL", "")
     if not base:
@@ -51,6 +61,7 @@ if __name__ == "__main__":
     try:
         sys.exit(check())
     except (ExportError, HTTPError, URLError, TimeoutError, ValueError, KeyError) as exc:
+        request_observation_refresh(exc)
         print(f"::error::JPi monitor failed: {exc}", file=sys.stderr)
         sys.exit(2)
 

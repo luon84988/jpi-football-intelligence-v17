@@ -14,13 +14,20 @@ permissions:
 jobs:
   verify-current-feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
+    concurrency:
+      group: jpi-feed-monitor-observation-refresh
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Check collection freshness; report official and formal readiness separately
+        id: probe
+        continue-on-error: true
         env:
           JPI_API_URL: ${{ vars.JPI_API_URL }}
           API_KEY: ${{ secrets.API_KEY }}
@@ -30,3 +37,21 @@ jobs:
         run: python scripts/monitor_production.py
 
 
+      - name: Collect fresh public evidence only for an unavailable feed
+        if: steps.probe.outcome == 'failure' && steps.probe.outputs.refresh == 'yes' && github.ref == 'refs/heads/main'
+        id: collect
+        run: python scripts/domestic.py
+      - name: Persist cross-checked observations and verify the live feed
+        if: steps.probe.outcome == 'failure' && steps.collect.outcome == 'success'
+        env:
+          JPI_API_URL: ${{ vars.JPI_API_URL }}
+          SITES_SERVICE_TOKEN: ${{ secrets.SITES_SERVICE_TOKEN }}
+          MAX_SOURCE_AGE_SECONDS: '1800'
+          JPI_ALLOW_THIRD_PARTY_OBSERVATIONS: '1'
+        run: |
+          set -e
+          python scripts/upload_observations.py
+          python scripts/monitor_production.py
+      - name: Preserve failures outside the recovery boundary
+        if: steps.probe.outcome == 'failure' && steps.collect.outcome != 'success'
+        run: exit 2
