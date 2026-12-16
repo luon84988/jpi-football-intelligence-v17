@@ -12,6 +12,20 @@ from export_data import api_request, source_endpoint, RejectCredentialRedirects,
 from scripts.domestic import ROOT
 
 
+def verify_replica(result):
+    receipt = result.get('replica')
+    if not isinstance(receipt, dict) or receipt.get('status') != 'verified':
+        raise ExportError('V17 persisted; V17.3 delivery unverified')
+    digest = result.get('snapshot_hash')
+    if not isinstance(digest, str) or len(digest) != 64 or receipt.get('hash') != digest:
+        raise ExportError('V17.3 snapshot hash mismatch')
+    count, computed = receipt.get('count'), receipt.get('computed')
+    if (type(count) is not int or type(computed) is not int or
+            not 0 <= computed <= count or count < 1 or count != result.get('matches') or
+            receipt.get('formal') is not False or receipt.get('at') != result.get('observed_at')):
+        raise ExportError('V17.3 snapshot count, cutoff or certification mismatch')
+
+
 def upload():
     payload = json.loads((ROOT / 'reports/domestic-latest.json').read_text(encoding='utf-8'))
     matches = payload.get('matches')
@@ -46,6 +60,8 @@ def upload():
     if result.get('status') != 'persisted' or result.get('formal_eligible') is not False:
         raise ExportError('No verified observation persistence receipt')
     print(json.dumps(result, ensure_ascii=False))
+    if os.environ.get('JPI_VERIFY_REPLICA') == '1':
+        verify_replica(result)
     return result
 
 
