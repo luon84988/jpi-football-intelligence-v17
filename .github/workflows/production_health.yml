@@ -49,6 +49,7 @@ jobs:
           SITES_SERVICE_TOKEN: ${{ secrets.SITES_SERVICE_TOKEN }}
           MAX_SOURCE_AGE_SECONDS: '1800'
           JPI_ALLOW_THIRD_PARTY_OBSERVATIONS: '1'
+          JPI_VERIFY_REPLICA: '1'
         run: |
           set -e
           python scripts/upload_observations.py
