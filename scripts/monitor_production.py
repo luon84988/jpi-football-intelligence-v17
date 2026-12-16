@@ -52,6 +52,13 @@ def check():
     count = len(build_dashboard_payload(payload)["matches"])
     if count < 1:
         raise ExportError("No official matches")
+    # Renew valid third-party observations before the 30-minute TTL.
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output and observation_source(payload):
+        captured = datetime.fromisoformat(payload["updatedAt"].replace("Z", "+00:00"))
+        if (datetime.now(timezone.utc) - captured).total_seconds() >= 480:
+            with open(output, "a", encoding="utf-8") as stream:
+                stream.write("refresh=yes\n")
     print(json.dumps({"status": "collection_healthy", "officialFeedVerified": not observation_source(payload), "formalAnalysisReady": False, "analysisStatus": "PRE_ANALYSIS", "upstreamAttempt": payload.get("sourceAttempt"), "checkedAt": datetime.now(timezone.utc).isoformat(),
         "source": payload["source"], "matches": count, "sourceUpdatedAt": payload["updatedAt"]},
         ensure_ascii=False))
