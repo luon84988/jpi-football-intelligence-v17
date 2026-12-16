@@ -40,9 +40,17 @@ class ExportDataTests(unittest.TestCase):
 
     def test_both_jobs_wire_dedicated_secret(self):
         root = Path(__file__).resolve().parents[1]
-        for name, count in [("auto_run.yml", 3), ("production_health.yml", 1)]:
+        for name, count in [("auto_run.yml", 3), ("production_health.yml", 2)]:
             workflow = (root / ".github/workflows" / name).read_text()
             self.assertEqual(workflow.count('SITES_SERVICE_TOKEN: ${{ secrets.SITES_SERVICE_TOKEN }}'), count)
+
+        monitor = (root / ".github/workflows/production_health.yml").read_text()
+        credential_steps = [step.splitlines()[0] for step in monitor.split("      - name: ")
+                            if "secrets.SITES_SERVICE_TOKEN" in step]
+        self.assertEqual(credential_steps, [
+            "Check collection freshness; report official and formal readiness separately",
+            "Persist cross-checked observations and verify the live feed",
+        ])
 
     def test_endpoint_appends_live_route(self):
         self.assertEqual(
