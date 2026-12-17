@@ -1,4 +1,11 @@
 import copy
+import io
+import json
+from pathlib import Path
+from contextlib import redirect_stdout
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from scripts import domestic
 import re
 from datetime import datetime, timezone
 import unittest
@@ -22,6 +29,31 @@ OK = '''<div class="cont"><div id="ChangeDate"><a>2026-10-29 星期四</a><ul><l
 
 
 class DomesticTests(unittest.TestCase):
+    def test_explicit_zero_with_previous_day_stays_blocked(self):
+        page = '<div class="filter-evtnums">总 <span>0</span> 场比赛</div>'
+        with TemporaryDirectory() as tmp, patch.object(domestic, "ROOT", Path(tmp)), \
+                patch.object(domestic, "datetime", wraps=datetime) as clock, \
+                patch.object(domestic, "fetch_page", side_effect=[(page, "a", 0), (OK, "b", 0)]), \
+                redirect_stdout(io.StringIO()) as output:
+            clock.now.return_value = datetime(2026, 10, 29, 16, 1, tzinfo=timezone.utc)
+            self.assertEqual(domestic.main(), 2)
+            reports = Path(tmp) / "reports"
+            data = json.loads((reports / "domestic-latest.json").read_text(encoding="utf-8"))
+            self.assertEqual([s["status"] for s in data["sources"]], ["success", "success"])
+            self.assertEqual(data["sources"][0]["empty_page_reason"], "explicit_zero_fixture_count")
+            self.assertEqual(data["matches"], [])
+            self.assertFalse(data["formal_eligible"])
+            self.assertEqual(data["gaps"], [{"reason": "no_current_sales_date_rows",
+                "sales_date": "2026-10-30", "observed_sales_dates": {"500": [], "okooo": ["2026-10-29"]}}])
+            self.assertIn("no_current_sales_date_rows", output.getvalue())
+            self.assertIn("no_current_sales_date_rows", (reports / "domestic-latest.md").read_text(encoding="utf-8"))
+
+    def test_unrecognized_or_conflicting_counts_still_fail(self):
+        zero = '<div class="filter-evtnums">总0场比赛</div>'
+        for page in ("", "总0场比赛", zero * 2, zero.replace("0", "10"), zero.replace("0", "0场比赛 总1")):
+            with self.assertRaises(ValueError):
+                domestic.parse_500_source(page)
+
     def setUp(self):
         self.left, self.right = parse_500(FIVE), parse_okooo(OK)
 
