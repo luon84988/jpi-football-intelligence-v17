@@ -89,6 +89,22 @@ def parse_500(text):
     return rows
 
 
+def parse_500_source(text):
+    """Accept an empty 500 page only when its own count explicitly says zero."""
+    rows = parse_500(text)
+    if rows:
+        return rows, None
+    markers = re.findall(
+        r"""<div\b[^>]*class=["'][^"']*\bfilter-evtnums\b[^"']*["'][^>]*>(.*?)</div\s*>""",
+        text,
+        flags=re.I | re.S,
+    )
+    if len(markers) == 1:
+        count_text = html.unescape(re.sub(r"<[^>]+>", " ", markers[0]))
+        if re.fullmatch(r"总\s*0\s*场比赛", " ".join(count_text.split())):
+            return [], "explicit_zero_fixture_count"
+    raise ValueError("No recognized fixture rows")
+
 def parse_okooo(text):
     rows = []
     for node in Page(text).root.all():
@@ -272,10 +288,19 @@ def main():
         evidence, attempts = {}, []
         try:
             text, digest, replacements = fetch_page(url, name, ROOT, evidence, attempts)
-            parsed[name] = (parse_500 if name == "500" else parse_okooo)(text)
-            if not parsed[name]:
-                raise ValueError("No recognized fixture rows")
-            health.append({"source": name, "url": url, "status": "success", "rows": len(parsed[name]), "response_sha256": digest, "document_decode_replacements": replacements, "capture": evidence, "fetch_attempts": attempts})
+            if name == "500":
+                parsed[name], empty_page_reason = parse_500_source(text)
+            else:
+                parsed[name] = parse_okooo(text)
+                empty_page_reason = None
+                if not parsed[name]:
+                    raise ValueError("No recognized fixture rows")
+            source_health = {"source": name, "url": url, "status": "success", "rows": len(parsed[name]),
+                "response_sha256": digest, "document_decode_replacements": replacements,
+                "capture": evidence, "fetch_attempts": attempts}
+            if empty_page_reason:
+                source_health["empty_page_reason"] = empty_page_reason
+            health.append(source_health)
         except Exception as error:
             parsed[name] = []
             health.append({"source": name, "url": url, "status": "failed", "error": type(error).__name__, "capture": evidence or None, "fetch_attempts": attempts})
@@ -289,6 +314,10 @@ def main():
         "formal_eligible": False, "sources": health, "matches": matched, "gaps": gaps,
         "source_observations": parsed,
         "warning": "500/澳客页面转述的竞彩场次仅作交叉核对候选，官方尚未核验。两站可能使用共同上游，不能视为独立官方认证。"}
+    if not matched and not gaps and all(h["status"] == "success" for h in health):
+        gaps.append({"sales_date": payload["sales_date"], "reason": "no_current_sales_date_rows",
+                     "observed_sales_dates": {name: sorted({row["sales_date"] for row in rows})
+                                              for name, rows in parsed.items()}})
     folder = ROOT / "reports"
     archive = folder / "domestic" / payload["sales_date"] / (now.strftime("%H%M%S_%fZ") + ".json")
     archive.parent.mkdir(parents=True, exist_ok=True)
@@ -298,6 +327,7 @@ def main():
     (folder / "domestic-latest.json").write_text(serialized, encoding="utf-8")
     (folder / "domestic-latest.md").write_text(render_report(payload), encoding="utf-8")
     print(json.dumps({"matched": len(matched), "gaps": len(gaps),
+        "gap_reasons": sorted({gap["reason"] for gap in gaps}),
         "formal_eligible": False, "sources": health}, ensure_ascii=False))
     return 0 if matched and all(h["status"] == "success" for h in health) else 2
 

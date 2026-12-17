@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/domestic.py'
       - '.github/workflows/production_health.yml'
       - 'scripts/monitor_production.py'
       - 'export_data.py'
