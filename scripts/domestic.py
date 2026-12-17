@@ -83,7 +83,7 @@ def parse_500(text):
                 "kickoff": clock(a["data-matchdate"] + " " + a["data-matchtime"] + ":00").isoformat(),
                 "sales_end": clock(a["data-buyendtime"]).isoformat(),
                 "provider_event_id": a.get("data-id"), "provider_fixture_id": a.get("data-fixtureid"),
-                "available": a.get("data-isend") == "0" and a.get("data-isactive") == "1" and active.get("nspfgg") == "1"})
+                "available": a.get("data-isend") == "0" and a.get("data-isactive") == "1" and any(active.get(k) == "1" for k in ("nspfgg", "spfgg"))})
         except (KeyError, ValueError):
             continue
     return rows
