@@ -39,6 +39,8 @@ def upload():
         }
         print(json.dumps(result, ensure_ascii=False))
         return result
+    from scripts.form_evidence import enrich
+    enrich(payload)
     captures = {}
     for source in payload['sources']:
         ref = source['capture']

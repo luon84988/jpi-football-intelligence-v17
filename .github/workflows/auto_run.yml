@@ -6,6 +6,7 @@ on:
       - 'export_data.py'
       - 'scripts/monitor_production.py'
       - 'scripts/domestic.py'
+      - 'scripts/form_evidence.py'
       - 'scripts/upload_observations.py'
       - 'scripts/publish_dashboard.py'
       - 'tests/**'
@@ -17,6 +18,7 @@ on:
     paths:
       - 'export_data.py'
       - 'scripts/domestic.py'
+      - 'scripts/form_evidence.py'
       - 'scripts/upload_observations.py'
       - 'scripts/publish_dashboard.py'
       - '.github/workflows/auto_run.yml'
