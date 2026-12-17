@@ -62,13 +62,13 @@ jobs:
 
   run_pipeline:
     # Serialize only the credential-bearing production job. Hosted validation must remain runnable
-    # while an approved self-hosted runner is temporarily unavailable.
+    # even when no self-hosted runner is registered.
     concurrency:
       group: jpi-v17-auto-run-production
       cancel-in-progress: false
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test_export
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
