@@ -1,37 +1,21 @@
 {
-  "update_time": "2026-12-18T02:35:24+00:00",
-  "source_updated_at": "2026-12-18T02:35:16.547597+00:00",
+  "update_time": "2026-12-18T08:53:25+00:00",
+  "source_updated_at": "2026-12-18T08:53:11.669431+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "18b54824221819db27a6ee6091ffee3581da4a5e7545aa37a210d70d06446ad4",
+  "snapshot_hash": "c013023435a71f91e6fc2401e13c7c676615a42d0332920cac3b4617eb6e85d0",
   "formal_eligible": false,
   "summary": {
-    "total_matches": 8,
+    "total_matches": 7,
     "model_version": "V17.0",
     "analysis_status": "PRE_ANALYSIS",
     "probability_basis": "UNAVAILABLE",
     "skipped_invalid_matches": 0
   },
   "matches": [
-    {
-      "match_id": "observed:2026-12-18:周五001",
-      "league": "澳超",
-      "home": "悉尼FC",
-      "away": "珀斯",
-      "prob_home": null,
-      "prob_draw": null,
-      "prob_away": null,
-      "probability_basis": "UNAVAILABLE",
-      "recommendation": "观察：未提供独立且已校准的模型概率",
-      "match_time": "12/18 16:40",
-      "kickoff": "2026-12-18T16:40:00+08:00",
-      "kickoff_display": "12/18 16:40",
-      "risk": "待验证",
-      "data_quality": "C"
-    },
     {
       "match_id": "observed:2026-12-18:周五002",
       "league": "法国杯",
