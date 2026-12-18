@@ -270,6 +270,8 @@ def fetch_page(url, source, root, evidence, attempts=None):
         except Exception as error:
             attempt.update(status="failed", error=type(error).__name__,
                            completed_at=datetime.now(timezone.utc).isoformat())
+            if isinstance(error, HTTPError):
+                attempt["http_status"] = error.code
             transport_error = error
             if isinstance(error, URLError) and not isinstance(error, HTTPError):
                 transport_error = error.reason
