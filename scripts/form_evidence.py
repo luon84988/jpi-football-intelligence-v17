@@ -45,12 +45,52 @@ def history(tid,cut):
         if len(rows)>=8:break
     return sorted(rows.values(),key=lambda r:r[1],reverse=True)[:8]
 
+# Exact provider names only. Resolve both sides in one league directory.
+DIRECTORIES = {
+    'fra.1': {'尼斯': ('Nice', 'OGC Nice'), '图卢兹': ('Toulouse', 'Toulouse FC')},
+    'ita.1': {'弗洛西诺': ('Frosinone', 'Frosinone Calcio'), '拉齐奥': ('Lazio', 'SS Lazio')},
+    'ger.1': {'拜仁': ('Bayern Munich', 'Bayern München', 'FC Bayern München'),
+              '不来梅': ('Werder Bremen', 'SV Werder Bremen')},
+    'usa.1': {'温哥华': ('Vancouver Whitecaps FC', 'Vancouver Whitecaps'),
+              '新英格兰': ('New England Revolution',)},
+}
+
+
+def directory(league):
+    try:
+        data, digest = fetch(league + '/teams?limit=100')
+        entries = data['sports'][0]['leagues'][0]
+        if entries.get('slug') != league:
+            return {}
+        names = DIRECTORIES[league]
+        teams = [x['team'] for x in entries['teams']]
+        verified = {}
+        for label, aliases in names.items():
+            ids = {int(t['id']) for t in teams if t.get('displayName') in aliases}
+            if len(ids) == 1 and min(ids) > 0:
+                verified[label] = min(ids)
+        print('ESPN directory', league, verified, digest)
+        return verified
+    except Exception as exc:
+        print('ESPN directory unavailable', league, type(exc).__name__)
+        return {}
+
+
+def resolved_pairs(matches):
+    needed = {league for league, names in DIRECTORIES.items()
+              for m in matches if m['home'] in names and m['away'] in names}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        mappings = [IDS, *pool.map(directory, sorted(needed))]
+    for m in matches:
+        pairs = {(d[m['home']], d[m['away']]) for d in mappings
+                 if m['home'] in d and m['away'] in d and d[m['home']] != d[m['away']]}
+        if len(pairs) == 1:
+            yield (m, *pairs.pop())
+
+
 def enrich(payload):
     cut=datetime.fromisoformat(payload['observed_at'])
-    pairs=[]
-    for m in payload['matches']:
-        h,a=IDS.get(m['home']),IDS.get(m['away'])
-        if h and a: pairs.append((m,h,a))
+    pairs=list(resolved_pairs(payload["matches"]))
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs={t:pool.submit(history,t,cut) for t in sorted({t for _,h,a in pairs for t in (h,a)})}
         for m,h,a in pairs:
