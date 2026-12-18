@@ -50,3 +50,15 @@ class DomesticTransportTests(unittest.TestCase):
         self.assertEqual(request.call_count, count)
         self.assertEqual(pause.call_count, count - 1)
         self.assertEqual([a["status"] for a in attempts], ["failed"] * count)
+
+    def test_http_status_retained_without_response_details(self):
+        for code in (405, 503):
+            with self.subTest(code=code):
+                error = HTTPError(domestic.SOURCES["okooo"], code, "private reason", {}, None)
+                attempts = []
+                with patch.object(domestic, "_fetch_page_once", side_effect=error) as request:
+                    with self.assertRaises(HTTPError):
+                        domestic.fetch_page(domestic.SOURCES["okooo"], "okooo", Path("."), {}, attempts)
+                request.assert_called_once()
+                self.assertEqual(attempts[0]["http_status"], code)
+                self.assertNotIn("private reason", repr(attempts))
