@@ -143,6 +143,19 @@ def parse_okooo(text):
     return rows
 
 
+def observation_rows(parsed, matches):
+    # The Worker compares the entire parsed record to its match source.
+    # Only project a verified alias when reversing it reproduces the exact row.
+    rows = list(parsed["500"])
+    for match in matches:
+        source = match["sources"][0]
+        if "home_source" in source:
+            original = source.copy()
+            original["home"] = original.pop("home_source")
+            rows[rows.index(original)] = source.copy()
+    return {**parsed, "500": rows}
+
+
 def reconcile(left, right, now):
     today = now.astimezone(BJT).date().isoformat()
     def key(r):
@@ -162,7 +175,7 @@ def reconcile(left, right, now):
     for k in sorted(set(a) | set(b)):
         x, y = a.get(k), b.get(k)
         # The MW9 league listing says Macarthur FC v Central Coast Mariners.
-        # Bind only this pair of provider records. Leave source_observations untouched.
+        # Bind only this pair of provider records. Keep the original spelling in home_source.
         if (x and y and k == ("2026-12-21", "周一001")
                 and x.get("source") == "500" and y.get("source") == "okooo"
                 and x.get("provider_event_id") == "2043595"
@@ -325,7 +338,7 @@ def main():
     payload = {"observed_at": now.isoformat(), "sales_date": now.astimezone(BJT).date().isoformat(),
         "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS", "official_verification": "NOT_VERIFIED",
         "formal_eligible": False, "sources": health, "matches": matched, "gaps": gaps,
-        "source_observations": parsed,
+        "source_observations": observation_rows(parsed, matched),
         "warning": "500/澳客页面转述的竞彩场次仅作交叉核对候选，官方尚未核验。两站可能使用共同上游，不能视为独立官方认证。"}
     if not matched and not gaps and all(h["status"] == "success" for h in health):
         gaps.append({"sales_date": payload["sales_date"], "reason": "no_current_sales_date_rows",
