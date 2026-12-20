@@ -1,12 +1,12 @@
 {
-  "update_time": "2026-12-20T19:38:57+00:00",
-  "source_updated_at": "2026-12-20T19:38:52.615797+00:00",
+  "update_time": "2026-12-20T21:29:33+00:00",
+  "source_updated_at": "2026-12-20T21:29:26.991404+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "1cd00857b5fcc787af8b9f6882f723d3842af2165b664566458eeb68e4bb70d2",
+  "snapshot_hash": "9b9c28faabcb1f667d00acded2a2ea4c3ae17667262268044485956badcf2333",
   "formal_eligible": false,
   "summary": {
     "total_matches": 5,
