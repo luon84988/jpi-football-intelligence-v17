@@ -1,21 +1,37 @@
 {
-  "update_time": "2026-12-20T17:53:20+00:00",
-  "source_updated_at": "2026-12-20T17:53:14.980087+00:00",
+  "update_time": "2026-12-20T19:38:57+00:00",
+  "source_updated_at": "2026-12-20T19:38:52.615797+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "cd9a61274673b5a29e176c688ba27b4c53bbcb4e7a32e247974bf3e565c69eba",
+  "snapshot_hash": "1cd00857b5fcc787af8b9f6882f723d3842af2165b664566458eeb68e4bb70d2",
   "formal_eligible": false,
   "summary": {
-    "total_matches": 4,
+    "total_matches": 5,
     "model_version": "V17.0",
     "analysis_status": "PRE_ANALYSIS",
     "probability_basis": "UNAVAILABLE",
     "skipped_invalid_matches": 0
   },
   "matches": [
+    {
+      "match_id": "observed:2026-12-21:周一001",
+      "league": "澳超",
+      "home": "麦克阿瑟",
+      "away": "中央海岸",
+      "prob_home": null,
+      "prob_draw": null,
+      "prob_away": null,
+      "probability_basis": "UNAVAILABLE",
+      "recommendation": "观察：未提供独立且已校准的模型概率",
+      "match_time": "12/21 16:00",
+      "kickoff": "2026-12-21T16:00:00+08:00",
+      "kickoff_display": "12/21 16:00",
+      "risk": "待验证",
+      "data_quality": "C"
+    },
     {
       "match_id": "observed:2026-12-21:周一002",
       "league": "葡超",
