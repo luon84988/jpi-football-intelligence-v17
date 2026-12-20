@@ -1,7 +1,7 @@
 from datetime import datetime
 import unittest
 
-from scripts.domestic import reconcile
+from scripts.domestic import reconcile, observation_rows
 
 
 class MacarthurIdentity(unittest.TestCase):
@@ -16,6 +16,11 @@ class MacarthurIdentity(unittest.TestCase):
         self.assertEqual(gaps, [])
         self.assertEqual(matches[0]['sources'][0]['home_source'], '麦克阿瑟FC')
         self.assertEqual(x['home'], '麦克阿瑟FC')
+        rows = observation_rows({"500": [x], "okooo": [y]}, matches)
+        self.assertEqual(rows["500"][0], matches[0]["sources"][0])
+        self.assertEqual(rows["okooo"][0], y)
+        self.assertEqual(rows["500"][0]["home_source"], x["home"])
+        self.assertEqual(x["home"], "麦克阿瑟FC")
         self.assertFalse(matches[0]['formal_eligible'])
         for patch in [dict(provider_fixture_id='0'), dict(away='其他'),
                       dict(kickoff='2026-12-21T16:10:00+08:00'), dict(available=False)]:
