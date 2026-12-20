@@ -161,6 +161,17 @@ def reconcile(left, right, now):
     weekday = "一二三四五六日"[now.astimezone(BJT).weekday()]
     for k in sorted(set(a) | set(b)):
         x, y = a.get(k), b.get(k)
+        # The MW9 league listing says Macarthur FC v Central Coast Mariners.
+        # Bind only this pair of provider records. Leave source_observations untouched.
+        if (x and y and k == ("2026-12-21", "周一001")
+                and x.get("source") == "500" and y.get("source") == "okooo"
+                and x.get("provider_event_id") == "2043595"
+                and x.get("provider_fixture_id") == "1450869"
+                and y.get("provider_fixture_id") == "1338499"
+                and x["home"] == "麦克阿瑟FC" and y["home"] == "麦克阿瑟"
+                and x["away"] == y["away"] == "中央海岸"
+                and x["kickoff"] == y["kickoff"] == "2026-12-21T16:00:00+08:00"):
+            x = {**x, "home_source": x["home"], "home": y["home"]}
         reason = None
         if not x or not y:
             reason = "missing_second_source"
