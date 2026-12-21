@@ -47,17 +47,21 @@ def history(tid,cut):
 
 # Exact provider names only. Resolve both sides in one league directory.
 DIRECTORIES = {
+    'por.1': {'里奥阿维': ('Rio Ave', 'Rio Ave FC'), '本菲卡': ('Benfica', 'SL Benfica'),
+              '法马利康': ('FC Famalicão', 'Famalicão', 'FC Famalicao', 'Famalicao'), '波尔图': ('FC Porto', 'Porto')},
     'jpn.1': {'水户蜀葵': ('Mito HollyHock', 'Mito Hollyhock'), '东京FC': ('FC Tokyo',),
               '长崎航海': ('V-Varen Nagasaki',), '浦和红钻': ('Urawa Red Diamonds', 'Urawa Reds'),
               '神户胜利': ('Vissel Kobe',), '横滨水手': ('Yokohama F. Marinos', 'Yokohama F Marinos'),
               '川崎前锋': ('Kawasaki Frontale',), '柏太阳神': ('Kashiwa Reysol',)},
     'aus.1': {'墨尔本城': ('Melbourne City FC', 'Melbourne City'), '墨胜利': ('Melbourne Victory',)},
     'eng.1': {'诺丁汉': ('Nottingham Forest',), '埃弗顿': ('Everton',),
+              '切尔西': ('Chelsea',), '维拉': ('Aston Villa',),
               '布伦特': ('Brentford',), '纽卡斯尔': ('Newcastle United',),
               '伯恩茅斯': ('AFC Bournemouth', 'Bournemouth'), '考文垂': ('Coventry City',),
               '利兹联': ('Leeds United',), '富勒姆': ('Fulham',),
               '曼城': ('Manchester City',), '赫尔城': ('Hull City',)},
     'esp.1': {'巴列卡诺': ('Rayo Vallecano',), '马拉加': ('Málaga', 'Malaga', 'Málaga CF', 'Malaga CF'),
+              '毕尔巴鄂': ('Athletic Club', 'Athletic Bilbao'), '贝蒂斯': ('Real Betis', 'Real Betis Balompié'),
               '塞尔塔': ('Celta Vigo', 'Celta de Vigo'), '马竞': ('Atlético Madrid', 'Atletico Madrid', 'Atlético de Madrid'),
               '塞维利亚': ('Sevilla', 'Sevilla FC'), '桑坦德': ('Racing Santander', 'Racing de Santander'),
               '奥萨苏纳': ('Osasuna', 'CA Osasuna'), '比利亚雷': ('Villarreal', 'Villarreal CF')},
