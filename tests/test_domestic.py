@@ -45,7 +45,10 @@ class DomesticTests(unittest.TestCase):
             self.assertFalse(data["formal_eligible"])
             self.assertEqual(data["gaps"], [{"reason": "no_current_sales_date_rows",
                 "sales_date": "2026-10-30", "observed_sales_dates": {"500": [], "okooo": ["2026-10-29"]}}])
-            self.assertIn("no_current_sales_date_rows", output.getvalue())
+            summary = json.loads(output.getvalue())
+            self.assertEqual(summary["sales_date"], "2026-10-30")
+            self.assertEqual(summary["observed_sales_dates"], data["gaps"][0]["observed_sales_dates"])
+            self.assertIn("no_current_sales_date_rows", summary["gap_reasons"])
             self.assertIn("no_current_sales_date_rows", (reports / "domestic-latest.md").read_text(encoding="utf-8"))
 
     def test_unrecognized_or_conflicting_counts_still_fail(self):
