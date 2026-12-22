@@ -47,7 +47,12 @@ def history(tid,cut):
 
 # Exact provider names only. Resolve both sides in one league directory.
 DIRECTORIES = {
-    'por.1': {'里奥阿维': ('Rio Ave', 'Rio Ave FC'), '本菲卡': ('Benfica', 'SL Benfica'),
+    'por.1': {'布拉加': ('Braga', 'SC Braga', 'Sporting Braga'),
+              '维塞乌': ('Académico Viseu', 'Académico de Viseu', 'Académico de Viseu FC', 'Académico Viseu FC',
+                       'Academico Viseu', 'Academico de Viseu', 'Academico Viseu FC', 'Academico de Viseu FC'),
+              '里斯本': ('Sporting CP', 'Sporting Lisbon', 'Sporting Clube de Portugal'),
+              '埃斯托里': ('Estoril', 'Estoril Praia', 'GD Estoril Praia'),
+              '里奥阿维': ('Rio Ave', 'Rio Ave FC'), '本菲卡': ('Benfica', 'SL Benfica'),
               '法马利康': ('FC Famalicão', 'Famalicão', 'FC Famalicao', 'Famalicao'), '波尔图': ('FC Porto', 'Porto')},
     'jpn.1': {'水户蜀葵': ('Mito HollyHock', 'Mito Hollyhock'), '东京FC': ('FC Tokyo',),
               '长崎航海': ('V-Varen Nagasaki',), '浦和红钻': ('Urawa Red Diamonds', 'Urawa Reds'),
@@ -67,7 +72,8 @@ DIRECTORIES = {
               '奥萨苏纳': ('Osasuna', 'CA Osasuna'), '比利亚雷': ('Villarreal', 'Villarreal CF')},
     'ned.1': {'SBV精英': ('Excelsior', 'Excelsior Rotterdam'), '阿尔克马': ('AZ Alkmaar',)},
     'fra.1': {'尼斯': ('Nice', 'OGC Nice'), '图卢兹': ('Toulouse', 'Toulouse FC')},
-    'ita.1': {'威尼斯': ('Venezia', 'Venezia FC'), '蒙扎': ('Monza', 'AC Monza'),
+    'ita.1': {'国际米兰': ('Internazionale', 'Inter Milan', 'Inter', 'FC Internazionale Milano'),
+              '威尼斯': ('Venezia', 'Venezia FC'), '蒙扎': ('Monza', 'AC Monza'),
               '都灵': ('Torino', 'Torino FC'), '卡利亚里': ('Cagliari', 'Cagliari Calcio'),
               'AC米兰': ('AC Milan',), '科莫': ('Como', 'Como 1907'),
               '罗马': ('AS Roma', 'Roma'), '尤文图斯': ('Juventus',),
