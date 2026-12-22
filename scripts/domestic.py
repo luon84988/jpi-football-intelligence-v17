@@ -352,7 +352,10 @@ def main():
         output.write(serialized)
     (folder / "domestic-latest.json").write_text(serialized, encoding="utf-8")
     (folder / "domestic-latest.md").write_text(render_report(payload), encoding="utf-8")
-    print(json.dumps({"matched": len(matched), "gaps": len(gaps),
+    print(json.dumps({"sales_date": payload["sales_date"],
+        "observed_sales_dates": next((gap["observed_sales_dates"] for gap in gaps
+                                      if "observed_sales_dates" in gap), None),
+        "matched": len(matched), "gaps": len(gaps),
         "gap_reasons": sorted({gap["reason"] for gap in gaps}),
         "formal_eligible": False, "sources": health}, ensure_ascii=False))
     return 0 if matched and all(h["status"] == "success" for h in health) else 2
