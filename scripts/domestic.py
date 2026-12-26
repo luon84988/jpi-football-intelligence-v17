@@ -185,6 +185,16 @@ def reconcile(left, right, now):
                 and x["away"] == y["away"] == "中央海岸"
                 and x["kickoff"] == y["kickoff"] == "2026-12-21T16:00:00+08:00"):
             x = {**x, "home_source": x["home"], "home": y["home"]}
+        # Wolves' Boxing Day match guide confirms Swansea at 15:00 GMT.
+        if (x and y and k == ("2026-12-26", "周六011")
+                and x.get("source") == "500" and y.get("source") == "okooo"
+                and x.get("provider_event_id") == "2043691"
+                and x.get("provider_fixture_id") == "1426293"
+                and y.get("provider_fixture_id") == "1333011"
+                and x["home"] == "伍尔弗汉普顿" and y["home"] == "伍尔弗"
+                and x["away"] == y["away"] == "斯旺西"
+                and x["kickoff"] == y["kickoff"] == "2026-12-26T23:00:00+08:00"):
+            x = {**x, "home_source": x["home"], "home": y["home"]}
         reason = None
         if not x or not y:
             reason = "missing_second_source"
