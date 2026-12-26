@@ -1,37 +1,21 @@
 {
-  "update_time": "2026-12-26T07:37:18+00:00",
-  "source_updated_at": "2026-12-26T07:37:11.794463+00:00",
+  "update_time": "2026-12-26T08:53:58+00:00",
+  "source_updated_at": "2026-12-26T08:53:50.494329+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "e3b068db720703c54977fa044a10bc0130971caab6d76baad4c8f86682db088c",
+  "snapshot_hash": "6fc34e6481dbc044a64f73a35675074ca7e07d293ef9f33688d6c7648c6d7c1f",
   "formal_eligible": false,
   "summary": {
-    "total_matches": 17,
+    "total_matches": 16,
     "model_version": "V17.0",
     "analysis_status": "PRE_ANALYSIS",
     "probability_basis": "UNAVAILABLE",
     "skipped_invalid_matches": 0
   },
   "matches": [
-    {
-      "match_id": "observed:2026-12-26:周六001",
-      "league": "澳超",
-      "home": "西悉尼",
-      "away": "纽喷气机",
-      "prob_home": null,
-      "prob_draw": null,
-      "prob_away": null,
-      "probability_basis": "UNAVAILABLE",
-      "recommendation": "观察：未提供独立且已校准的模型概率",
-      "match_time": "12/26 16:40",
-      "kickoff": "2026-12-26T16:40:00+08:00",
-      "kickoff_display": "12/26 16:40",
-      "risk": "待验证",
-      "data_quality": "C"
-    },
     {
       "match_id": "observed:2026-12-26:周六002",
       "league": "英超",
