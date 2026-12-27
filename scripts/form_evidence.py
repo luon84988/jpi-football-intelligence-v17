@@ -47,7 +47,9 @@ def history(tid,cut):
 
 # Exact provider names only. Resolve both sides in one league directory.
 DIRECTORIES = {
-    'por.1': {'布拉加': ('Braga', 'SC Braga', 'Sporting Braga'),
+    'por.1': {'圣克拉拉': ('Santa Clara', 'CD Santa Clara'),
+              '阿马多拉': ('Estrela', 'Estrela Amadora', 'Estrela da Amadora', 'CF Estrela Amadora', 'Estrela de Amadora'),
+              '布拉加': ('Braga', 'SC Braga', 'Sporting Braga'),
               '维塞乌': ('Académico Viseu', 'Académico de Viseu', 'Académico de Viseu FC', 'Académico Viseu FC',
                        'Academico Viseu', 'Academico de Viseu', 'Academico Viseu FC', 'Academico de Viseu FC'),
               '里斯本': ('Sporting CP', 'Sporting Lisbon', 'Sporting Clube de Portugal'),
@@ -59,7 +61,8 @@ DIRECTORIES = {
               '神户胜利': ('Vissel Kobe',), '横滨水手': ('Yokohama F. Marinos', 'Yokohama F Marinos'),
               '川崎前锋': ('Kawasaki Frontale',), '柏太阳神': ('Kashiwa Reysol',)},
     'aus.1': {'墨尔本城': ('Melbourne City FC', 'Melbourne City'), '墨胜利': ('Melbourne Victory',)},
-    'eng.1': {'伊普斯': ('Ipswich Town',), '利物浦': ('Liverpool', 'Liverpool FC'),
+    'eng.1': {'曼联': ('Manchester United',),
+              '伊普斯': ('Ipswich Town',), '利物浦': ('Liverpool', 'Liverpool FC'),
               '诺丁汉': ('Nottingham Forest',), '埃弗顿': ('Everton',),
               '切尔西': ('Chelsea',), '维拉': ('Aston Villa',),
               '布伦特': ('Brentford',), '纽卡斯尔': ('Newcastle United',),
