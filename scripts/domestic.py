@@ -153,6 +153,10 @@ def observation_rows(parsed, matches):
             original = source.copy()
             original["home"] = original.pop("home_source")
             rows[rows.index(original)] = source.copy()
+        elif "away_source" in source:
+            original = source.copy()
+            original["away"] = original.pop("away_source")
+            rows[rows.index(original)] = source.copy()
     return {**parsed, "500": rows}
 
 
@@ -195,6 +199,16 @@ def reconcile(left, right, now):
                 and x["away"] == y["away"] == "斯旺西"
                 and x["kickoff"] == y["kickoff"] == "2026-12-26T23:00:00+08:00"):
             x = {**x, "home_source": x["home"], "home": y["home"]}
+        # Sydney FC's match preview confirms Macarthur at 19:00 AEDT.
+        if (x and y and k == ("2026-12-28", "周一001")
+                and x.get("source") == "500" and y.get("source") == "okooo"
+                and x.get("provider_event_id") == "2043704"
+                and x.get("provider_fixture_id") == "1450921"
+                and y.get("provider_fixture_id") == "1338503"
+                and x["home"] == y["home"] == "悉尼FC"
+                and x["away"] == "麦克阿瑟FC" and y["away"] == "麦克阿瑟"
+                and x["kickoff"] == y["kickoff"] == "2026-12-28T16:00:00+08:00"):
+            x = {**x, "away_source": x["away"], "away": y["away"]}
         reason = None
         if not x or not y:
             reason = "missing_second_source"
