@@ -49,7 +49,9 @@ def history(tid,cut):
 DIRECTORIES = {
     'por.1': {'马里迪莫': ('Marítimo', 'Maritimo', 'CS Marítimo', 'CS Maritimo'),
               '吉维森特': ('Gil Vicente', 'Gil Vicente FC'), '阿罗卡': ('Arouca', 'FC Arouca'),
-              '葡国民': ('Nacional', 'CD Nacional', 'Nacional de Madeira', 'Nacional da Madeira', 'Nacional (Madeira)'),
+              '葡国民': ('Nacional', 'CD Nacional', 'Nacional de Madeira', 'Nacional da Madeira', 'Nacional (Madeira)',
+                      'Nacional Madeira', 'Nacional Funchal', 'C.D. Nacional', 'CD Nacional Madeira',
+                      'CD Nacional de Madeira', 'Clube Desportivo Nacional'),
               '圣克拉拉': ('Santa Clara', 'CD Santa Clara'),
               '阿马多拉': ('Estrela', 'Estrela Amadora', 'Estrela da Amadora', 'CF Estrela Amadora', 'Estrela de Amadora'),
               '布拉加': ('Braga', 'SC Braga', 'Sporting Braga'),
@@ -111,6 +113,9 @@ def directory(league):
             ids = {int(t['id']) for t in teams if t.get('displayName') in aliases}
             if len(ids) == 1 and min(ids) > 0:
                 verified[label] = min(ids)
+        if len(verified) < len(names):
+            print('ESPN unmapped directory names', league, [t.get('displayName') for t in teams
+                  if str(t.get('id')) not in {str(i) for i in verified.values()}][:30])
         print('ESPN directory', league, verified, digest)
         return verified
     except Exception as exc:
