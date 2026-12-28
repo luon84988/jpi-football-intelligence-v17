@@ -47,7 +47,10 @@ def history(tid,cut):
 
 # Exact provider names only. Resolve both sides in one league directory.
 DIRECTORIES = {
-    'por.1': {'圣克拉拉': ('Santa Clara', 'CD Santa Clara'),
+    'por.1': {'马里迪莫': ('Marítimo', 'Maritimo', 'CS Marítimo', 'CS Maritimo'),
+              '吉维森特': ('Gil Vicente', 'Gil Vicente FC'), '阿罗卡': ('Arouca', 'FC Arouca'),
+              '葡国民': ('Nacional', 'CD Nacional', 'Nacional de Madeira', 'Nacional da Madeira', 'Nacional (Madeira)'),
+              '圣克拉拉': ('Santa Clara', 'CD Santa Clara'),
               '阿马多拉': ('Estrela', 'Estrela Amadora', 'Estrela da Amadora', 'CF Estrela Amadora', 'Estrela de Amadora'),
               '布拉加': ('Braga', 'SC Braga', 'Sporting Braga'),
               '维塞乌': ('Académico Viseu', 'Académico de Viseu', 'Académico de Viseu FC', 'Académico Viseu FC',
