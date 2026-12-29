@@ -209,6 +209,16 @@ def reconcile(left, right, now):
                 and x["away"] == "麦克阿瑟FC" and y["away"] == "麦克阿瑟"
                 and x["kickoff"] == y["kickoff"] == "2026-12-28T16:00:00+08:00"):
             x = {**x, "away_source": x["away"], "away": y["away"]}
+        # https://www.wolves.co.uk/news/club/20261228-matchday-guide-watford-vs-wolves/
+        if (x and y and k == ("2026-12-29", "周二012")
+                and x.get("source") == "500" and y.get("source") == "okooo"
+                and x.get("provider_event_id") == "2043765"
+                and x.get("provider_fixture_id") == "1426322"
+                and y.get("provider_fixture_id") == "1333021"
+                and x["home"] == y["home"] == "沃特福德"
+                and x["away"] == "伍尔弗汉普顿" and y["away"] == "伍尔弗"
+                and x["kickoff"] == y["kickoff"] == "2026-12-30T03:45:00+08:00"):
+            x = {**x, "away_source": x["away"], "away": y["away"]}
         reason = None
         if not x or not y:
             reason = "missing_second_source"
