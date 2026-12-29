@@ -220,6 +220,9 @@ def reconcile(left, right, now):
             reason = "not_reported_available_by_both"
         elif any(x[f] != y[f] for f in ("home", "away", "kickoff")):
             reason = "fixture_identity_conflict"
+            fields = ("source", "match_num", "provider_event_id", "provider_fixture_id", "home", "away", "kickoff")
+            print("Fixture conflict", json.dumps([{f: str(r.get(f, ""))[:60] for f in fields}
+                                                  for r in (x, y)], ensure_ascii=False))
         elif datetime.fromisoformat(x["kickoff"]) <= now or datetime.fromisoformat(x["sales_end"]) <= now:
             reason = "kickoff_or_sales_deadline_passed"
         if reason:
