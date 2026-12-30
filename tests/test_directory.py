@@ -20,6 +20,7 @@ class DirectoryTests(unittest.TestCase):
     def test_matchday_pairs_require_exact_unique_provider_teams(self):
         fixtures = [
             ('jpn.1', '川崎前锋', '柏太阳神', 'Kawasaki Frontale', 'Kashiwa Reysol'),
+            ('aus.1', '中央海岸', '墨尔本城', 'Central Coast Mariners FC', 'Melbourne City FC'),
             ('aus.1', '中央海岸', '墨尔本城', 'Central Coast Mariners', 'Melbourne City FC'),
             ('aus.1', '墨胜利', '惠灵顿', 'Melbourne Victory', 'Wellington Phoenix'),
             ('aus.1', '墨尔本城', '墨胜利', 'Melbourne City FC', 'Melbourne Victory'),
