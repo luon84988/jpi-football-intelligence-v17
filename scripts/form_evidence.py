@@ -47,7 +47,8 @@ def history(tid,cut):
 
 # Exact provider names only. Resolve both sides in one league directory.
 DIRECTORIES = {
-    'por.1': {'卡萨皮亚': ('Casa Pia', 'Casa Pia AC', 'Casa Pia A.C.'),
+    'por.1': {'阿尔维卡': ('Alverca', 'FC Alverca', 'F.C. Alverca', 'Alverca FC', 'FC Alverca SAD'),
+              '卡萨皮亚': ('Casa Pia', 'Casa Pia AC', 'Casa Pia A.C.'),
               '马里迪莫': ('Marítimo', 'Maritimo', 'CS Marítimo', 'CS Maritimo'),
               '吉维森特': ('Gil Vicente', 'Gil Vicente FC'), '阿罗卡': ('Arouca', 'FC Arouca'),
               '葡国民': ('Nacional', 'CD Nacional', 'Nacional de Madeira', 'Nacional da Madeira', 'Nacional (Madeira)',
