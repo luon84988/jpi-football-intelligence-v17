@@ -1,37 +1,21 @@
 {
-  "update_time": "2026-12-30T03:46:40+00:00",
-  "source_updated_at": "2026-12-30T03:46:32.360931+00:00",
+  "update_time": "2026-12-30T11:21:48+00:00",
+  "source_updated_at": "2026-12-30T11:21:38.681673+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "848f1a301a58e7368825d42354a7f92c5d9b3ff977a9c157f9af56a2589ac5e9",
+  "snapshot_hash": "f6bf3fae582bbe1d691baa4e7a32d2729a05cae823d2ee85310d26b3251f380b",
   "formal_eligible": false,
   "summary": {
-    "total_matches": 9,
+    "total_matches": 8,
     "model_version": "V17.0",
     "analysis_status": "PRE_ANALYSIS",
     "probability_basis": "UNAVAILABLE",
     "skipped_invalid_matches": 0
   },
   "matches": [
-    {
-      "match_id": "observed:2026-12-30:周三001",
-      "league": "澳超",
-      "home": "布里斯班",
-      "away": "珀斯",
-      "prob_home": null,
-      "prob_draw": null,
-      "prob_away": null,
-      "probability_basis": "UNAVAILABLE",
-      "recommendation": "观察：未提供独立且已校准的模型概率",
-      "match_time": "12/30 16:40",
-      "kickoff": "2026-12-30T16:40:00+08:00",
-      "kickoff_display": "12/30 16:40",
-      "risk": "待验证",
-      "data_quality": "C"
-    },
     {
       "match_id": "observed:2026-12-30:周三002",
       "league": "英超",
