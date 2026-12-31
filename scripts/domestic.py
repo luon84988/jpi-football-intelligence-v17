@@ -219,6 +219,21 @@ def reconcile(left, right, now):
                 and x["away"] == "伍尔弗汉普顿" and y["away"] == "伍尔弗"
                 and x["kickoff"] == y["kickoff"] == "2026-12-30T03:45:00+08:00"):
             x = {**x, "away_source": x["away"], "away": y["away"]}
+        # https://wswanderersfc.com.au/news/match-preview-new-year-old-rivals/
+        # https://www.sofascore.com/football/match/millwall-wolverhampton/dsA
+        if x and y and k[0] == "2027-01-01":
+            pair = {
+                "周五001": ("西悉尼", "麦克阿瑟FC", "麦克阿瑟", "2027-01-01T16:00:00+08:00",
+                          "2043826", "1450908", "1338508"),
+                "周五002": ("米尔沃尔", "伍尔弗汉普顿", "伍尔弗", "2027-01-01T20:30:00+08:00",
+                          "2043827", "1426354", "1333029"),
+            }.get(k[1])
+            if (pair and x.get("source") == "500" and y.get("source") == "okooo"
+                    and x["home"] == y["home"] and x["kickoff"] == y["kickoff"]
+                    and (x["home"], x["away"], y["away"], x["kickoff"],
+                         x.get("provider_event_id"), x.get("provider_fixture_id"),
+                         y.get("provider_fixture_id")) == pair):
+                x = {**x, "away_source": x["away"], "away": y["away"]}
         reason = None
         if not x or not y:
             reason = "missing_second_source"
