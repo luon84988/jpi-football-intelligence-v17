@@ -226,17 +226,26 @@ def reconcile(left, right, now):
             reason = "invalid_jingcai_number"
         elif any("\ufffd" in str(row[field]) for row in (x, y) for field in ("home", "away", "match_num")):
             reason = "undecodable_fixture_identity"
-        elif not x["available"] or not y["available"]:
-            reason = "not_reported_available_by_both"
         elif any(x[f] != y[f] for f in ("home", "away", "kickoff")):
             reason = "fixture_identity_conflict"
             fields = ("source", "match_num", "provider_event_id", "provider_fixture_id", "home", "away", "kickoff")
             print("Fixture conflict", json.dumps([{f: str(r.get(f, ""))[:60] for f in fields}
                                                   for r in (x, y)], ensure_ascii=False))
-        elif datetime.fromisoformat(x["kickoff"]) <= now or datetime.fromisoformat(x["sales_end"]) <= now:
-            reason = "kickoff_or_sales_deadline_passed"
+        deadline_passed = False
+        if reason is None:
+            # A closed fixture can also be marked unavailable. Retain both facts
+            # only after the sources agree on the fixture, without changing eligibility.
+            deadline_passed = (datetime.fromisoformat(x["kickoff"]) <= now
+                               or datetime.fromisoformat(x["sales_end"]) <= now)
+            if not x["available"] or not y["available"]:
+                reason = "not_reported_available_by_both"
+            elif deadline_passed:
+                reason = "kickoff_or_sales_deadline_passed"
         if reason:
-            gaps.append({"sales_date": k[0], "match_num": k[1], "reason": reason})
+            gap = {"sales_date": k[0], "match_num": k[1], "reason": reason}
+            if deadline_passed:
+                gap["deadline_passed"] = True
+            gaps.append(gap)
         else:
             matched.append({"sales_date": k[0], "match_num": k[1], "home": x["home"], "away": x["away"],
                 "kickoff": x["kickoff"], "reported_sales_end": x["sales_end"],
@@ -393,6 +402,7 @@ def main():
         "observed_sales_dates": next((gap["observed_sales_dates"] for gap in gaps
                                       if "observed_sales_dates" in gap), None),
         "matched": len(matched), "gaps": len(gaps),
+        "closed_match_nums": [g["match_num"] for g in gaps if g.get("deadline_passed")],
         "gap_reasons": sorted({gap["reason"] for gap in gaps}),
         "formal_eligible": False, "sources": health}, ensure_ascii=False))
     return 0 if matched and all(h["status"] == "success" for h in health) else 2

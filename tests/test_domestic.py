@@ -137,6 +137,29 @@ class DomesticTests(unittest.TestCase):
             self.assertEqual(rows, [])
             self.assertEqual(gaps[0]["reason"], "kickoff_or_sales_deadline_passed")
 
+    def test_unavailable_after_close_preserves_deadline_evidence(self):
+        page = FIVE.replace('data-isend="0"', 'data-isend="1"')
+        with TemporaryDirectory() as tmp, patch.object(domestic, "ROOT", Path(tmp)), \
+                patch.object(domestic, "datetime", wraps=datetime) as clock, \
+                patch.object(domestic, "fetch_page", side_effect=[(page, "a", 0), (OK, "b", 0)]), \
+                redirect_stdout(io.StringIO()) as output:
+            clock.now.return_value = datetime(2026, 10, 29, 14, 0, tzinfo=timezone.utc)
+            self.assertEqual(domestic.main(), 2)
+            summary = json.loads(output.getvalue())
+            self.assertEqual(summary["matched"], 0)
+            self.assertEqual(summary["gap_reasons"], ["not_reported_available_by_both"])
+            self.assertEqual(summary["closed_match_nums"], ["周四001"])
+            saved = json.loads((Path(tmp) / "reports/domestic-latest.json").read_text())
+            self.assertFalse(saved["formal_eligible"])
+            self.assertTrue(saved["gaps"][0]["deadline_passed"])
+
+    def test_unavailable_does_not_prove_closure(self):
+        self.left[0]["available"] = False
+        self.assertFalse(reconcile(self.left, self.right, NOW)[1][0].get("deadline_passed"))
+        self.left[0]["sales_end"] = NOW.isoformat()
+        self.right[0]["away"] = "其他队"
+        self.assertNotIn("deadline_passed", reconcile(self.left, self.right, NOW)[1][0])
+
     def test_duplicate_identity_is_not_first_row_wins(self):
         with self.assertRaises(ValueError):
             reconcile(self.left * 2, self.right, NOW)
