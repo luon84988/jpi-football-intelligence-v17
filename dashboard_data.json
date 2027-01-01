@@ -1,37 +1,21 @@
 {
-  "update_time": "2027-01-01T02:13:05+00:00",
-  "source_updated_at": "2027-01-01T02:12:57.774700+00:00",
+  "update_time": "2027-01-01T10:00:27+00:00",
+  "source_updated_at": "2027-01-01T10:00:21.054501+00:00",
   "source": "500彩票网＋澳客交叉观察",
   "stale": false,
   "analysis_status": "PRE_ANALYSIS",
   "source_kind": "THIRD_PARTY_JINGCAI_OBSERVATIONS",
   "official_verified": false,
-  "snapshot_hash": "750283ec11881e942dacc8eda7548b377e14225795f5de8fe53fb3c3115a1cf9",
+  "snapshot_hash": "34b653485750df8c60fbb1f3b76fc25bfaeb90980a7535ee5f20894fb7aca92b",
   "formal_eligible": false,
   "summary": {
-    "total_matches": 9,
+    "total_matches": 8,
     "model_version": "V17.0",
     "analysis_status": "PRE_ANALYSIS",
     "probability_basis": "UNAVAILABLE",
     "skipped_invalid_matches": 0
   },
   "matches": [
-    {
-      "match_id": "observed:2027-01-01:周五001",
-      "league": "澳超",
-      "home": "西悉尼",
-      "away": "麦克阿瑟",
-      "prob_home": null,
-      "prob_draw": null,
-      "prob_away": null,
-      "probability_basis": "UNAVAILABLE",
-      "recommendation": "观察：未提供独立且已校准的模型概率",
-      "match_time": "01/01 16:00",
-      "kickoff": "2027-01-01T16:00:00+08:00",
-      "kickoff_display": "01/01 16:00",
-      "risk": "待验证",
-      "data_quality": "C"
-    },
     {
       "match_id": "observed:2027-01-01:周五002",
       "league": "英冠",
